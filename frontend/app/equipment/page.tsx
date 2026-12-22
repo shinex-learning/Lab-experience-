@@ -1,0 +1,134 @@
+'use client';
+
+import { useEffect, useState } from 'react';
+import { useRouter } from 'next/navigation';
+import Link from 'next/link';
+import { useAuth } from '@/lib/auth';
+import Navbar from '@/components/Navbar';
+import { equipmentApi, labApi } from '@/lib/api';
+import { FlaskConical, MapPin, Search } from 'lucide-react';
+
+const statusBadge: Record<string, string> = {
+  AVAILABLE: 'bg-emerald-100 text-emerald-800',
+  BOOKED: 'bg-blue-100 text-blue-800',
+  ISSUED: 'bg-purple-100 text-purple-800',
+  UNDER_MAINTENANCE: 'bg-amber-100 text-amber-800',
+  FAULTY: 'bg-red-100 text-red-800',
+  RETIRED: 'bg-slate-100 text-slate-600',
+};
+
+export default function EquipmentPage() {
+  const { isAuthenticated, loading: authLoading } = useAuth();
+  const router = useRouter();
+  const [equipment, setEquipment] = useState<any[]>([]);
+  const [labs, setLabs] = useState<any[]>([]);
+  const [filter, setFilter] = useState({ laboratoryId: '', search: '' });
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    if (!authLoading && !isAuthenticated) router.push('/login');
+  }, [authLoading, isAuthenticated, router]);
+
+  useEffect(() => {
+    if (!isAuthenticated) return;
+    Promise.all([equipmentApi.getAll(), labApi.getAll()])
+      .then(([eq, lb]) => {
+        setEquipment(eq.data.data);
+        setLabs(lb.data.data);
+      })
+      .finally(() => setLoading(false));
+  }, [isAuthenticated]);
+
+  const filtered = equipment.filter((e) => {
+    if (filter.laboratoryId && e.laboratoryId !== filter.laboratoryId) return false;
+    if (filter.search) {
+      const q = filter.search.toLowerCase();
+      return (
+        e.name.toLowerCase().includes(q) ||
+        e.serialNumber.toLowerCase().includes(q) ||
+        e.category?.toLowerCase().includes(q)
+      );
+    }
+    return true;
+  });
+
+  if (authLoading || loading) {
+    return (
+      <div className="min-h-screen bg-slate-50">
+        <Navbar />
+        <div className="flex items-center justify-center py-32 text-slate-500">Loading…</div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="min-h-screen bg-slate-50">
+      <Navbar />
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <div className="flex flex-wrap items-center justify-between gap-4 mb-6">
+          <h1 className="text-2xl font-bold text-slate-900">Laboratory Equipment</h1>
+        </div>
+
+        <div className="flex flex-wrap gap-3 mb-6">
+          <div className="relative flex-1 min-w-[200px]">
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
+            <input
+              className="input pl-9"
+              placeholder="Search equipment…"
+              value={filter.search}
+              onChange={(e) => setFilter({ ...filter, search: e.target.value })}
+            />
+          </div>
+          <select
+            className="input w-auto"
+            value={filter.laboratoryId}
+            onChange={(e) => setFilter({ ...filter, laboratoryId: e.target.value })}
+          >
+            <option value="">All Laboratories</option>
+            {labs.map((l) => (
+              <option key={l.id} value={l.id}>
+                {l.name}
+              </option>
+            ))}
+          </select>
+        </div>
+
+        {filtered.length === 0 ? (
+          <div className="card p-12 text-center text-slate-500">
+            <FlaskConical className="w-10 h-10 mx-auto mb-3 text-slate-300" />
+            No equipment found
+          </div>
+        ) : (
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            {filtered.map((eq) => (
+              <Link
+                key={eq.id}
+                href={`/equipment/${eq.id}`}
+                className="card p-5 hover:border-primary-300 hover:shadow-md transition-all"
+              >
+                <div className="flex items-start justify-between mb-3">
+                  <h3 className="font-semibold text-slate-900 leading-snug">{eq.name}</h3>
+                  <span className={`badge shrink-0 ml-2 ${statusBadge[eq.status] || 'bg-slate-100'}`}>
+                    {eq.status}
+                  </span>
+                </div>
+                <p className="text-xs text-slate-500 mb-2">{eq.serialNumber}</p>
+                {eq.category && (
+                  <p className="text-xs text-slate-400 mb-3">{eq.category}</p>
+                )}
+                <div className="flex items-center gap-1.5 text-xs text-slate-500">
+                  <MapPin className="w-3.5 h-3.5" />
+                  {eq.laboratory?.name} · {eq.location}
+                </div>
+                <div className="mt-3 text-xs text-slate-400">
+                  Condition: <span className="text-slate-600 font-medium">{eq.condition}</span>
+                </div>
+              </Link>
+            ))}
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
+
