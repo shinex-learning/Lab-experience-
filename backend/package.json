@@ -11,7 +11,7 @@
     "prisma:migrate": "prisma migrate dev",
     "prisma:deploy": "prisma migrate deploy",
     "prisma:seed": "ts-node prisma/seed.ts",
-    "create-platform-owner": "ts-node prisma/create-admin.ts",
+    "create-admin": "ts-node prisma/create-admin.ts",
     "postinstall": "prisma generate"
   },
   "keywords": ["laboratory", "booking", "sen311"],
