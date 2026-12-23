@@ -11,7 +11,8 @@ import * as reportCtrl from '../controllers/reportController';
 const router = Router();
 
 // ===== AUTH =====
-router.post('/auth/register', authCtrl.registerValidators, authCtrl.register);\nrouter.post('/auth/staff/register', authCtrl.staffRegisterValidators, authCtrl.registerStaff);
+router.post('/auth/register', authCtrl.registerValidators, authCtrl.register);
+router.post('/auth/staff/register', authCtrl.staffRegisterValidators, authCtrl.registerStaff);
 router.post('/auth/login', authCtrl.loginValidators, authCtrl.login);
 router.get('/auth/profile', authenticate, authCtrl.getProfile);
 router.patch('/auth/profile', authenticate, requireActiveAccount, authCtrl.updateProfile);
