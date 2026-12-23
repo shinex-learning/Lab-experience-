@@ -7,6 +7,7 @@ import { useAuth } from '@/lib/auth';
 import Navbar from '@/components/Navbar';
 import { bookingApi, reportApi, equipmentApi } from '@/lib/api';
 import { Calendar, FlaskConical, Clock, CheckCircle, AlertTriangle, Package } from 'lucide-react';
+import { PageLoadingSkeleton } from '@/components/LoadingSkeleton';
 
 const statusColor: Record<string, string> = {
   PENDING: 'bg-amber-100 text-amber-800',
@@ -56,7 +57,7 @@ export default function DashboardPage() {
     return (
       <div className="min-h-screen bg-slate-50">
         <Navbar />
-        <div className="flex items-center justify-center py-32 text-slate-500">Loading…</div>
+        <PageLoadingSkeleton variant="dashboard" />
       </div>
     );
   }
