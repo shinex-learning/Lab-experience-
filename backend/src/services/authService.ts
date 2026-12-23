@@ -108,7 +108,10 @@ export class AuthService {
     }
 
     if (user.status === 'INACTIVE') {
-      throw Object.assign(new Error('Your account is inactive. Contact the administrator.'), { status: 403 });
+      const message = user.role === 'LECTURER' || user.role === 'TECHNOLOGIST'
+        ? 'Your verification is under review.'
+        : 'Your account is inactive. Contact the administrator.';
+      throw Object.assign(new Error(message), { status: 403 });
     }
 
     const token = signToken({ userId: user.id, email: user.email, role: user.role });
