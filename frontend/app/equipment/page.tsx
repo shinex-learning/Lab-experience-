@@ -58,6 +58,22 @@ export default function EquipmentPage() {
     }
   };
 
+  const handleDeleteLab = async (lab: any) => {
+    const confirmed = window.confirm(`Delete laboratory “${lab.name}”? This is only possible after all equipment assigned to it has been deleted.`);
+    if (!confirmed) return;
+    setDeletingId(`lab-${lab.id}`);
+    setActionMessage('');
+    try {
+      await labApi.delete(lab.id);
+      setLabs((current) => current.filter((entry) => entry.id !== lab.id));
+      setActionMessage(`${lab.name} was deleted.`);
+    } catch (error: any) {
+      setActionMessage(error.response?.data?.message || 'Could not delete this laboratory. Remove its equipment first.');
+    } finally {
+      setDeletingId(null);
+    }
+  };
+
   const filtered = equipment.filter((e) => {
     if (filter.laboratoryId && e.laboratoryId !== filter.laboratoryId) return false;
     if (filter.search) {
@@ -89,6 +105,35 @@ export default function EquipmentPage() {
         </div>
 
         {actionMessage && <div role="status" className="mb-4 rounded-lg border border-slate-200 bg-white p-3 text-sm text-slate-700">{actionMessage}</div>}
+
+        {isTech && (
+          <section className="card p-5 mb-6">
+            <div className="flex items-center justify-between gap-3 mb-3">
+              <div>
+                <h2 className="font-semibold text-slate-900">Manage Laboratories</h2>
+                <p className="text-sm text-slate-500">Remove test laboratories you added by mistake. A laboratory must be empty first.</p>
+              </div>
+              <span className="text-xs text-slate-500">{labs.length} total</span>
+            </div>
+            {labs.length === 0 ? <p className="text-sm text-slate-500">No laboratories found.</p> : (
+              <div className="divide-y divide-slate-200">
+                {labs.map((lab) => (
+                  <div key={lab.id} className="flex items-center justify-between gap-3 py-3">
+                    <div className="min-w-0">
+                      <p className="font-medium text-slate-800 truncate">{lab.name}</p>
+                      <p className="text-xs text-slate-500">{lab.code}{lab.building ? ` · ${lab.building}` : ''}</p>
+                    </div>
+                    <button type="button" disabled={deletingId === `lab-${lab.id}`} onClick={() => handleDeleteLab(lab)}
+                      className="btn btn-danger text-xs shrink-0" aria-label={`Delete laboratory ${lab.name}`}>
+                      <Trash2 className="h-4 w-4" />
+                      {deletingId === `lab-${lab.id}` ? 'Deleting…' : 'Delete lab'}
+                    </button>
+                  </div>
+                ))}
+              </div>
+            )}
+          </section>
+        )}
 
         <div className="flex flex-wrap gap-3 mb-6">
           <div className="relative flex-1 min-w-[200px]">
