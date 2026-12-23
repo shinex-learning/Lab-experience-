@@ -26,7 +26,7 @@ export default function HomePage() {
             <p className="text-primary-200 text-sm font-medium mb-3">SEN 311 · Scenario 12</p>
             <h1 className="text-4xl md:text-5xl font-bold tracking-tight mb-6">Laboratory Equipment Booking &amp; Management System</h1>
             <p className="text-lg text-primary-100 mb-8 leading-relaxed">A complete platform for students and lecturers to request laboratory equipment, and for technologists to manage approvals, issuing, returns and fault reports.</p>
-            <div className="flex flex-wrap gap-3"><Link href="/register" className="btn bg-white text-primary-700 hover:bg-primary-50 font-semibold">Get Started</Link><Link href="/login" className="btn border border-primary-400 text-white hover:bg-primary-600">Sign In</Link></div>
+            <div className="flex flex-wrap gap-3"><Link href="/register" className="btn bg-white text-primary-700 hover:bg-primary-50 font-semibold">Student Registration</Link><Link href="/staff/register" className="btn border border-white/70 text-white hover:bg-primary-600">Lecturer / Technologist</Link><Link href="/login" className="btn border border-primary-400 text-white hover:bg-primary-600">Sign In</Link></div>
           </div>
         </div>
       </section>
