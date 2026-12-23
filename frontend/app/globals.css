@@ -117,13 +117,30 @@ html.dark .shadow-sm { --tw-shadow-color: rgb(0 0 0 / 0.25); }
     line-height: 1.35;
     overflow-wrap: anywhere;
   }
+  .equipment-guide-print .guide-brand {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 2mm;
+    padding-bottom: 2mm;
+    margin-bottom: 2mm;
+    border-bottom: 1px dashed #555;
+    font-size: 13pt;
+    font-weight: 700;
+    color: #2563eb !important;
+  }
+  .equipment-guide-print .guide-logo {
+    width: 7mm;
+    height: 7mm;
+    color: #2563eb !important;
+    stroke: #2563eb !important;
+  }
   .equipment-guide-print h1 {
-    font-size: 12pt;
+    font-size: 9pt;
     font-weight: 700;
     text-align: center;
     margin: 0 0 3mm;
-    padding: 0 0 2mm;
-    border-bottom: 1px dashed #555;
+    padding: 0;
     text-transform: uppercase;
     letter-spacing: .2px;
   }
