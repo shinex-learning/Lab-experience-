@@ -68,6 +68,7 @@ export const labApi = {
   getOne: (id: string) => api.get(`/laboratories/${id}`),
   create: (data: any) => api.post('/laboratories', data),
   update: (id: string, data: any) => api.patch(`/laboratories/${id}`, data),
+  delete: (id: string) => api.delete(`/laboratories/${id}`),
 };
 
 export const faultApi = {
