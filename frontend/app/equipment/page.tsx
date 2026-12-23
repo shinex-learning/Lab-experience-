@@ -111,7 +111,7 @@ export default function EquipmentPage() {
             <div className="flex items-center justify-between gap-3 mb-3">
               <div>
                 <h2 className="font-semibold text-slate-900">Manage Laboratories</h2>
-                <p className="text-sm text-slate-500">Remove test laboratories you added by mistake. A laboratory must be empty first.</p>
+                
               </div>
               <span className="text-xs text-slate-500">{labs.length} total</span>
             </div>
