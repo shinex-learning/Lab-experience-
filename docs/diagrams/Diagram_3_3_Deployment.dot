@@ -1,0 +1,9 @@
+digraph DeploymentDiagram {
+  bgcolor=white fontcolor="#183B4A" fontname=Helvetica fontsize=18 label="TASK 8(b) — DEPLOYMENT DIAGRAM" labelloc=t nodesep=0.55 pad=0.25 rankdir=TB ranksep=0.8 splines=ortho
+  node [color="#2F6872" fillcolor="#F7FAFB" fontname=Helvetica fontsize=10 margin="0.18,0.12" penwidth=1.5 shape=box3d style=filled]
+  edge [arrowsize=0.8 color="#2F6872" fontname=Helvetica fontsize=9 penwidth=1.5]
+  subgraph cluster_client { color="#8FAEB5" fontcolor="#183B4A" fontname="Helvetica-Bold" fontsize=11 label="<<device>> Client Device" penwidth=1.5 style=rounded; browser [label="<<executionEnvironment>>\nWeb Browser / Mobile Browser\n\nUser Interface"]; }
+  subgraph cluster_app { color="#8FAEB5" fontcolor="#183B4A" fontname="Helvetica-Bold" fontsize=11 label="<<device>> Application Server" penwidth=1.5 style=rounded; runtime [label="<<executionEnvironment>>\nJava Application Runtime\n\nBookingController\nBooking Service\nEquipment Service\nUser Management\nNotification Service"]; }
+  subgraph cluster_db { color="#8FAEB5" fontcolor="#183B4A" fontname="Helvetica-Bold" fontsize=11 label="<<device>> Database Server" penwidth=1.5 style=rounded; dbengine [label="<<executionEnvironment>>\nRelational Database Engine\n\nUsers, Equipment, Bookings,\nTime Slots, Fault Reports"]; }
+  browser -> runtime [label="HTTPS / REST API"]; runtime -> dbengine [label="JDBC / SQL"];
+}
