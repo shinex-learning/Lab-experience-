@@ -6,7 +6,7 @@ import Link from 'next/link';
 import { useAuth } from '@/lib/auth';
 import Navbar from '@/components/Navbar';
 import { equipmentApi, labApi } from '@/lib/api';
-import { FlaskConical, MapPin, Search } from 'lucide-react';
+import { FlaskConical, MapPin, Search, Trash2 } from 'lucide-react';
 import { PageLoadingSkeleton } from '@/components/LoadingSkeleton';
 
 const statusBadge: Record<string, string> = {
@@ -19,12 +19,14 @@ const statusBadge: Record<string, string> = {
 };
 
 export default function EquipmentPage() {
-  const { isAuthenticated, loading: authLoading } = useAuth();
+  const { isAuthenticated, isTech, loading: authLoading } = useAuth();
   const router = useRouter();
   const [equipment, setEquipment] = useState<any[]>([]);
   const [labs, setLabs] = useState<any[]>([]);
   const [filter, setFilter] = useState({ laboratoryId: '', search: '' });
   const [loading, setLoading] = useState(true);
+  const [deletingId, setDeletingId] = useState<string | null>(null);
+  const [actionMessage, setActionMessage] = useState('');
 
   useEffect(() => {
     if (!authLoading && !isAuthenticated) router.push('/login');
@@ -39,6 +41,22 @@ export default function EquipmentPage() {
       })
       .finally(() => setLoading(false));
   }, [isAuthenticated]);
+
+  const handleDelete = async (item: any) => {
+    const confirmed = window.confirm(`Remove ${item.name}? If it has active bookings, it will be retired instead of permanently deleted.`);
+    if (!confirmed) return;
+    setDeletingId(item.id);
+    setActionMessage('');
+    try {
+      await equipmentApi.delete(item.id);
+      setEquipment((current) => current.filter((entry) => entry.id !== item.id));
+      setActionMessage(`${item.name} has been removed from the equipment list. If it had active bookings, it was retired to preserve booking records.`);
+    } catch (error: any) {
+      setActionMessage(error.response?.data?.message || 'Could not remove this equipment. Please try again.');
+    } finally {
+      setDeletingId(null);
+    }
+  };
 
   const filtered = equipment.filter((e) => {
     if (filter.laboratoryId && e.laboratoryId !== filter.laboratoryId) return false;
@@ -69,6 +87,8 @@ export default function EquipmentPage() {
         <div className="flex flex-wrap items-center justify-between gap-4 mb-6">
           <h1 className="text-2xl font-bold text-slate-900">Laboratory Equipment</h1>
         </div>
+
+        {actionMessage && <div role="status" className="mb-4 rounded-lg border border-slate-200 bg-white p-3 text-sm text-slate-700">{actionMessage}</div>}
 
         <div className="flex flex-wrap gap-3 mb-6">
           <div className="relative flex-1 min-w-[200px]">
@@ -102,29 +122,39 @@ export default function EquipmentPage() {
         ) : (
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {filtered.map((eq) => (
-              <Link
-                key={eq.id}
-                href={`/equipment/${eq.id}`}
-                className="card p-5 hover:border-primary-300 hover:shadow-md transition-all"
-              >
-                <div className="flex items-start justify-between mb-3">
-                  <h3 className="font-semibold text-slate-900 leading-snug">{eq.name}</h3>
-                  <span className={`badge shrink-0 ml-2 ${statusBadge[eq.status] || 'bg-slate-100'}`}>
-                    {eq.status}
-                  </span>
-                </div>
-                <p className="text-xs text-slate-500 mb-2">{eq.serialNumber}</p>
-                {eq.category && (
-                  <p className="text-xs text-slate-400 mb-3">{eq.category}</p>
+              <div key={eq.id} className="card p-5 hover:border-primary-300 hover:shadow-md transition-all">
+                <Link href={`/equipment/${eq.id}`} className="block">
+                  <div className="flex items-start justify-between mb-3">
+                    <h3 className="font-semibold text-slate-900 leading-snug">{eq.name}</h3>
+                    <span className={`badge shrink-0 ml-2 ${statusBadge[eq.status] || 'bg-slate-100'}`}>
+                      {eq.status}
+                    </span>
+                  </div>
+                  <p className="text-xs text-slate-500 mb-2">{eq.serialNumber}</p>
+                  {eq.category && <p className="text-xs text-slate-400 mb-3">{eq.category}</p>}
+                  <div className="flex items-center gap-1.5 text-xs text-slate-500">
+                    <MapPin className="w-3.5 h-3.5" />
+                    {eq.laboratory?.name} · {eq.location}
+                  </div>
+                  <div className="mt-3 text-xs text-slate-400">
+                    Condition: <span className="text-slate-600 font-medium">{eq.condition}</span>
+                  </div>
+                </Link>
+                {isTech && (
+                  <div className="mt-4 border-t border-slate-200 pt-3 flex justify-end">
+                    <button
+                      type="button"
+                      disabled={deletingId === eq.id}
+                      onClick={() => handleDelete(eq)}
+                      className="btn btn-danger text-xs"
+                      aria-label={`Remove ${eq.name}`}
+                    >
+                      <Trash2 className="h-4 w-4" />
+                      {deletingId === eq.id ? 'Removing…' : 'Delete equipment'}
+                    </button>
+                  </div>
                 )}
-                <div className="flex items-center gap-1.5 text-xs text-slate-500">
-                  <MapPin className="w-3.5 h-3.5" />
-                  {eq.laboratory?.name} · {eq.location}
-                </div>
-                <div className="mt-3 text-xs text-slate-400">
-                  Condition: <span className="text-slate-600 font-medium">{eq.condition}</span>
-                </div>
-              </Link>
+              </div>
             ))}
           </div>
         )}
