@@ -1,6 +1,8 @@
 import axios from 'axios';
 
-const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000/api';
+// Vercel can override this with NEXT_PUBLIC_API_URL. The production fallback
+// keeps the deployed frontend connected to the Render API if the variable is absent.
+const API_URL = process.env.NEXT_PUBLIC_API_URL || 'https://lab-experience-api.onrender.com/api';
 
 const api = axios.create({
   baseURL: API_URL,
@@ -10,9 +12,7 @@ const api = axios.create({
 api.interceptors.request.use((config) => {
   if (typeof window !== 'undefined') {
     const token = localStorage.getItem('token');
-    if (token) {
-      config.headers.Authorization = `Bearer ${token}`;
-    }
+    if (token) config.headers.Authorization = `Bearer ${token}`;
   }
   return config;
 });
@@ -23,7 +23,7 @@ api.interceptors.response.use(
     if (error.response?.status === 401 && typeof window !== 'undefined') {
       localStorage.removeItem('token');
       localStorage.removeItem('user');
-      if (!window.location.pathname.includes('/login')) {
+      if (!window.location.pathname.includes('/login') && !window.location.pathname.includes('/Adeshina')) {
         window.location.href = '/login';
       }
     }
@@ -41,6 +41,15 @@ export const authApi = {
   updateProfile: (fullName: string) => api.patch('/auth/profile', { fullName }),
   users: () => api.get('/users'),
   setUserStatus: (id: string, status: string, reason?: string) => api.patch(`/users/${id}/status`, { status, reason }),
+};
+
+// Group 12 homepage names
+export const groupMembersApi = {
+  list: () => api.get('/group-members'),
+  unlock: (password: string) => api.post('/group-members/unlock', { password }),
+  add: (name: string, token: string) => api.post('/group-members', { name }, { headers: { Authorization: `Bearer ${token}` } }),
+  update: (id: string, name: string, token: string) => api.patch(`/group-members/${id}`, { name }, { headers: { Authorization: `Bearer ${token}` } }),
+  remove: (id: string, token: string) => api.delete(`/group-members/${id}`, { headers: { Authorization: `Bearer ${token}` } }),
 };
 
 // Equipment
@@ -62,8 +71,7 @@ export const bookingApi = {
   approve: (id: string) => api.post(`/bookings/${id}/approve`),
   reject: (id: string, reason: string) => api.post(`/bookings/${id}/reject`, { reason }),
   issue: (id: string) => api.post(`/bookings/${id}/issue`),
-  return: (id: string, returnCondition: string, notes?: string) =>
-    api.post(`/bookings/${id}/return`, { returnCondition, notes }),
+  return: (id: string, returnCondition: string, notes?: string) => api.post(`/bookings/${id}/return`, { returnCondition, notes }),
   cancel: (id: string) => api.post(`/bookings/${id}/cancel`),
 };
 
@@ -90,4 +98,3 @@ export const reportApi = {
   equipment: () => api.get('/reports/equipment'),
   faults: () => api.get('/reports/faults'),
 };
-
