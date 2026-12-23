@@ -69,6 +69,30 @@ export class AuthService {
     return { user, token };
   }
 
+  async registerStaff(input: { email: string; password: string; fullName: string; role: 'LECTURER' | 'TECHNOLOGIST'; staffId: string; department: string }) {
+    const email = input.email.toLowerCase().trim();
+    const staffId = input.staffId.trim();
+    const existing = await prisma.user.findUnique({ where: { email } });
+    if (existing) throw Object.assign(new Error('Email already registered'), { status: 409 });
+    const existingStaffId = await prisma.user.findUnique({ where: { staffId } });
+    if (existingStaffId) throw Object.assign(new Error('Staff ID already registered'), { status: 409 });
+
+    const passwordHash = await hashPassword(input.password);
+    const user = await prisma.user.create({
+      data: {
+        email,
+        passwordHash,
+        fullName: input.fullName.trim(),
+        role: input.role,
+        staffId,
+        department: input.department.trim(),
+        status: 'INACTIVE',
+      },
+      select: { id: true, email: true, fullName: true, role: true, staffId: true, department: true, status: true, createdAt: true },
+    });
+    return { user, message: 'Your verification is under review.' };
+  }
+
   async login(email: string, password: string) {
     const user = await prisma.user.findUnique({
       where: { email: email.toLowerCase() },
@@ -84,7 +108,10 @@ export class AuthService {
     }
 
     if (user.status === 'INACTIVE') {
-      throw Object.assign(new Error('Your account is inactive. Contact the administrator.'), { status: 403 });
+      const message = user.role === 'LECTURER' || user.role === 'TECHNOLOGIST'
+        ? 'Your verification is under review.'
+        : 'Your account is inactive. Contact the administrator.';
+      throw Object.assign(new Error(message), { status: 403 });
     }
 
     const token = signToken({ userId: user.id, email: user.email, role: user.role });
@@ -132,7 +159,7 @@ export class AuthService {
 
   async listUsers() {
     return prisma.user.findMany({
-      select: { id: true, email: true, fullName: true, role: true, status: true, matricNumber: true, staffId: true, createdAt: true },
+      select: { id: true, email: true, fullName: true, role: true, status: true, matricNumber: true, staffId: true, department: true, createdAt: true },
       orderBy: { createdAt: 'desc' },
     });
   }

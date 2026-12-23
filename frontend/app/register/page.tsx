@@ -45,7 +45,7 @@ export default function RegisterPage() {
         <div className="card w-full max-w-md p-8">
           <div className="text-center mb-6">
             <FlaskConical className="w-10 h-10 text-primary-600 mx-auto mb-3" />
-            <h1 className="text-2xl font-bold text-slate-900">Create account</h1>
+            <h1 className="text-2xl font-bold text-slate-900">Student registration</h1>
           </div>
           {error && <div className="mb-4 text-sm text-red-600 bg-red-50 border border-red-100 rounded-lg px-3 py-2">{error}</div>}
           <form onSubmit={handleSubmit} className="space-y-4">
@@ -72,7 +72,7 @@ export default function RegisterPage() {
             </div>
             <button type="submit" disabled={loading} className="btn-primary w-full">{loading ? 'Creating account…' : 'Register'}</button>
           </form>
-          <p className="mt-6 text-center text-sm text-slate-500">Already have an account?{' '}<Link href="/login" className="text-primary-600 font-medium hover:underline">Sign in</Link></p>
+          <p className="mt-6 text-center text-sm text-slate-500">Are you a lecturer or technologist?{' '}<Link href="/staff/register" className="text-primary-600 font-medium hover:underline">Apply as staff</Link></p>\n          <p className="mt-3 text-center text-sm text-slate-500">Already have an account?{' '}<Link href="/login" className="text-primary-600 font-medium hover:underline">Sign in</Link></p>
         </div>
       </div>
     </div>
