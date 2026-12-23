@@ -36,9 +36,9 @@ export default function HomePage() {
         </div>
         {members.length > 0 ? (
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
-            {members.map((member) => <div key={member.id} className="card p-5 text-center">
-              <div className="mx-auto mb-3 w-12 h-12 rounded-full bg-primary-50 text-primary-700 flex items-center justify-center font-bold"><Users className="w-5 h-5" /></div>
-              <p className="font-semibold text-slate-900">{member.name}</p>
+            {members.map((member, index) => <div key={member.id} className="card p-5 text-center">
+              <div className="mx-auto mb-3 w-12 h-12 rounded-full bg-primary-50 text-primary-700 flex items-center justify-center font-bold">{index + 1}</div>
+              <p className="font-semibold text-slate-900">{member.name.toUpperCase()}</p>
               <p className="text-xs text-slate-500 mt-2">Matric No: {member.matricNumber}</p>
             </div>)}
           </div>
