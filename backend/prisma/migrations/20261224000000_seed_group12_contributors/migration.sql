@@ -1,0 +1,15 @@
+-- Replace the temporary two-person list with the confirmed Group 12 contributor roster.
+-- The migration runs once in production during the next Render deployment.
+ALTER TABLE "group_members" ADD COLUMN IF NOT EXISTS "matricNumber" TEXT NOT NULL DEFAULT '';
+
+DELETE FROM "group_members";
+
+INSERT INTO "group_members" ("id", "name", "matricNumber", "sortOrder", "createdAt", "updatedAt") VALUES
+('scenario12-member-01', 'BALOGUN MUSTAPHA ADEDEJI', '20240204114', 1, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
+('scenario12-member-02', 'NUMOH EMMANUEL OLUWASEUN', '20240214099', 2, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
+('scenario12-member-03', 'AJAYI OLUWASEUN BEATRICE', '20240204358', 3, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
+('scenario12-member-04', 'ARIJE AFOLABI TIJANI', '20240214077', 4, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
+('scenario12-member-05', 'WILLIAMS SAMUEL ISAAC', '20240204068', 5, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
+('scenario12-member-06', 'OGUNDIPE OYINDAMOLA MODUPEOLUWA', '20240204108', 6, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
+('scenario12-member-07', 'KADIRI LUCKY AYOMIDE', '20240214039', 7, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP),
+('scenario12-member-08', 'YUSUF ISMAIL OLUWAFERANMI', '20240214102', 8, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP);
