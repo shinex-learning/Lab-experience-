@@ -1,0 +1,9 @@
+digraph LayeredArchitecture {
+  bgcolor=white fontcolor="#183B4A" fontname=Helvetica fontsize=18 label="TASK 7 — LAYERED LOGICAL ARCHITECTURE" labelloc=t nodesep=0.55 pad=0.25 rankdir=TB ranksep=0.6 splines=ortho
+  node [color="#2F6872" fillcolor="#F7FAFB" fontname=Helvetica fontsize=11 margin="0.16,0.10" penwidth=1.4 shape=folder style=filled]
+  edge [arrowsize=0.8 color="#2F6872" fontname=Helvetica fontsize=9 penwidth=1.5]
+  subgraph cluster_pres { color="#8FAEB5" fontcolor="#183B4A" fontname="Helvetica-Bold" fontsize=12 label="PRESENTATION LAYER" penwidth=1.5 style=rounded; slui [label=StudentLecturerUI]; tui [label=TechnologistUI]; }
+  subgraph cluster_domain { color="#8FAEB5" fontcolor="#183B4A" fontname="Helvetica-Bold" fontsize=12 label="APPLICATION / DOMAIN LAYER" penwidth=1.5 style=rounded; bc [label="BookingServices\n(BookingController, Booking)"]; ec [label="EquipmentServices\n(Equipment, Laboratory)"]; }
+  subgraph cluster_tech { color="#8FAEB5" fontcolor="#183B4A" fontname="Helvetica-Bold" fontsize=12 label="TECHNICAL SERVICES LAYER" penwidth=1.5 style=rounded; da [label=DataAccess]; ns [label=NotificationService]; }
+  slui -> bc [label=uses]; slui -> ec [label=uses]; tui -> bc [label=uses]; tui -> ec [label=uses]; bc -> da [label=uses]; bc -> ns [label=uses]; ec -> da [label=uses];
+}
