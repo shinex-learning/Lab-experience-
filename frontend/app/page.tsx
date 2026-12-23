@@ -5,14 +5,16 @@ import { useEffect, useState } from 'react';
 import Navbar from '@/components/Navbar';
 import api from '@/lib/api';
 import { FlaskConical, Calendar, Shield, ClipboardList, Users } from 'lucide-react';
+import { SkeletonBlock } from '@/components/LoadingSkeleton';
 
 type GroupMember = { id: string; name: string; matricNumber: string };
 
 export default function HomePage() {
   const [members, setMembers] = useState<GroupMember[]>([]);
+  const [membersLoading, setMembersLoading] = useState(true);
 
   useEffect(() => {
-    api.get('/group-members').then((response) => setMembers(response.data.data || [])).catch(() => setMembers([]));
+    api.get('/group-members').then((response) => setMembers(response.data.data || [])).catch(() => setMembers([])).finally(() => setMembersLoading(false));
   }, []);
 
   return (
@@ -34,10 +36,14 @@ export default function HomePage() {
           <h2 className="text-2xl font-bold text-slate-900">Meet Group 12</h2>
           <p className="text-slate-600 mt-2">The students behind the Scenario 12 project.</p>
         </div>
-        {members.length > 0 ? (
+        {membersLoading ? (
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4" aria-label="Loading Group 12 contributors">
+            {Array.from({ length: 8 }).map((_, index) => <div key={index} className="card p-5 text-center"><SkeletonBlock className="mx-auto mb-3 h-12 w-12 rounded-full" /><SkeletonBlock className="mx-auto h-4 w-4/5" /><SkeletonBlock className="mx-auto mt-3 h-3 w-3/5" /></div>)}
+          </div>
+        ) : members.length > 0 ? (
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
             {members.map((member, index) => <div key={member.id} className="card p-5 text-center">
-              <div className="mx-auto mb-3 w-12 h-12 rounded-full bg-primary-50 text-primary-700 flex items-center justify-center font-bold">{index === 0 ? '🥇 1' : index + 1}</div>
+              <div className="mx-auto mb-3 w-12 h-12 rounded-full bg-primary-50 text-primary-700 flex items-center justify-center font-bold">{index + 1}</div>
               <p className="font-semibold text-slate-900">{member.name.toUpperCase()}</p>
               <p className="text-xs text-slate-500 mt-2">Matric No: {member.matricNumber}</p>
             </div>)}
