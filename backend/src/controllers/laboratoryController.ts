@@ -29,6 +29,15 @@ export async function getLaboratory(req: AuthRequest, res: Response, next: NextF
   }
 }
 
+export async function deleteLaboratory(req: AuthRequest, res: Response, next: NextFunction) {
+  try {
+    await laboratoryService.delete(req.params.id);
+    res.json({ success: true, message: 'Laboratory deleted' });
+  } catch (err) {
+    next(err);
+  }
+}
+
 export async function updateLaboratory(req: AuthRequest, res: Response, next: NextFunction) {
   try {
     const lab = await laboratoryService.update(req.params.id, req.body);
