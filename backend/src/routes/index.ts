@@ -29,6 +29,7 @@ router.get('/laboratories', authenticate, labCtrl.getAllLaboratories);
 router.get('/laboratories/:id', authenticate, labCtrl.getLaboratory);
 router.post('/laboratories', authenticate, authorize('TECHNOLOGIST', 'ADMIN'), labCtrl.createLaboratory);
 router.patch('/laboratories/:id', authenticate, authorize('TECHNOLOGIST', 'ADMIN'), labCtrl.updateLaboratory);
+router.delete('/laboratories/:id', authenticate, authorize('TECHNOLOGIST', 'ADMIN'), labCtrl.deleteLaboratory);
 
 // ===== EQUIPMENT =====
 router.get('/equipment', authenticate, equipmentCtrl.getAllEquipment);
