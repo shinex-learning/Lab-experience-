@@ -13,9 +13,7 @@ function managerAuthorized(req: Request): boolean {
   try {
     const payload = jwt.verify(header.slice(7), secret!) as jwt.JwtPayload;
     return payload.scope === 'group-members-manager';
-  } catch {
-    return false;
-  }
+  } catch { return false; }
 }
 
 export async function listGroupMembers(_req: Request, res: Response) {
@@ -27,9 +25,7 @@ export async function unlockGroupManager(req: Request, res: Response) {
   const ip = req.ip || req.socket.remoteAddress || 'unknown';
   const now = Date.now();
   const record = attempts.get(ip);
-  if (record && record.resetAt > now && record.count >= 5) {
-    return res.status(429).json({ success: false, message: 'Too many attempts. Try again in 15 minutes.' });
-  }
+  if (record && record.resetAt > now && record.count >= 5) return res.status(429).json({ success: false, message: 'Too many attempts. Try again in 15 minutes.' });
   if (!record || record.resetAt <= now) attempts.set(ip, { count: 1, resetAt: now + 15 * 60 * 1000 });
   else record.count += 1;
 
@@ -46,19 +42,31 @@ export async function unlockGroupManager(req: Request, res: Response) {
   res.json({ success: true, token, expiresIn: '2h' });
 }
 
+function memberFields(body: any) {
+  const name = typeof body.name === 'string' ? body.name.trim() : '';
+  const matricNumber = typeof body.matricNumber === 'string' ? body.matricNumber.trim() : '';
+  if (!name || name.length > 120) return { error: 'Enter a full name between 1 and 120 characters.' };
+  if (!matricNumber || matricNumber.length > 40) return { error: 'Enter a matriculation number between 1 and 40 characters.' };
+  return { name, matricNumber };
+}
+
 export async function addGroupMember(req: Request, res: Response) {
   if (!managerAuthorized(req)) return res.status(401).json({ success: false, message: 'Manager access required.' });
-  const name = typeof req.body.name === 'string' ? req.body.name.trim() : '';
-  if (!name || name.length > 120) return res.status(400).json({ success: false, message: 'Enter a name between 1 and 120 characters.' });
-  const member = await prisma.groupMember.create({ data: { name } });
+  const fields = memberFields(req.body);
+  if ('error' in fields) return res.status(400).json({ success: false, message: fields.error });
+  const duplicate = await prisma.groupMember.findFirst({ where: { matricNumber: fields.matricNumber } });
+  if (duplicate) return res.status(409).json({ success: false, message: 'That matriculation number has already been added.' });
+  const member = await prisma.groupMember.create({ data: fields });
   res.status(201).json({ success: true, data: member });
 }
 
 export async function updateGroupMember(req: Request, res: Response) {
   if (!managerAuthorized(req)) return res.status(401).json({ success: false, message: 'Manager access required.' });
-  const name = typeof req.body.name === 'string' ? req.body.name.trim() : '';
-  if (!name || name.length > 120) return res.status(400).json({ success: false, message: 'Enter a name between 1 and 120 characters.' });
-  const member = await prisma.groupMember.update({ where: { id: req.params.id }, data: { name } });
+  const fields = memberFields(req.body);
+  if ('error' in fields) return res.status(400).json({ success: false, message: fields.error });
+  const duplicate = await prisma.groupMember.findFirst({ where: { matricNumber: fields.matricNumber, NOT: { id: req.params.id } } });
+  if (duplicate) return res.status(409).json({ success: false, message: 'That matriculation number is already assigned to another member.' });
+  const member = await prisma.groupMember.update({ where: { id: req.params.id }, data: fields });
   res.json({ success: true, data: member });
 }
 
