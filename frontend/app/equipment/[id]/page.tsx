@@ -6,7 +6,7 @@ import { useAuth } from '@/lib/auth';
 import Navbar from '@/components/Navbar';
 import { PageLoadingSkeleton } from '@/components/LoadingSkeleton';
 import { equipmentApi, bookingApi } from '@/lib/api';
-import { MapPin, Clock, FileDown } from 'lucide-react';
+import { MapPin, Clock, FileDown, FlaskConical } from 'lucide-react';
 
 export default function EquipmentDetailPage() {
   const { id } = useParams();
@@ -92,7 +92,11 @@ export default function EquipmentDetailPage() {
       <Navbar />
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8 equipment-page-content">
         <div className="equipment-guide-print">
-          <h1>Laboratory Equipment Guide</h1>
+          <div className="guide-brand">
+            <FlaskConical className="guide-logo" aria-hidden="true" />
+            <span>Scenario 12</span>
+          </div>
+          <h1>LABORATORY EQUIPMENT GUIDE</h1>
           <h2>{equipment.name}</h2>
           <p><strong>Serial number:</strong> {equipment.serialNumber}</p>
           <p><strong>Category:</strong> {equipment.category || 'Not specified'}</p>
