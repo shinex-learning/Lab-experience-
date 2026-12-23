@@ -5,13 +5,14 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useAuth } from '@/lib/auth';
 import Navbar from '@/components/Navbar';
-import { FlaskConical } from 'lucide-react';
+import { Eye, EyeOff, FlaskConical } from 'lucide-react';
 
 export default function LoginPage() {
   const { login } = useAuth();
   const router = useRouter();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
 
@@ -42,7 +43,15 @@ export default function LoginPage() {
           {error && <div className="mb-4 text-sm text-red-600 bg-red-50 border border-red-100 rounded-lg px-3 py-2">{error}</div>}
           <form onSubmit={handleSubmit} className="space-y-4">
             <div><label className="label">Email</label><input type="email" className="input" required value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@example.edu" /></div>
-            <div><label className="label">Password</label><input type="password" className="input" required value={password} onChange={(e) => setPassword(e.target.value)} /></div>
+            <div>
+              <label className="label">Password</label>
+              <div className="relative">
+                <input type={showPassword ? 'text' : 'password'} className="input w-full pr-12" required value={password} onChange={(e) => setPassword(e.target.value)} autoComplete="current-password" />
+                <button type="button" onClick={() => setShowPassword((shown) => !shown)} className="absolute inset-y-0 right-0 flex items-center px-3 text-slate-500 hover:text-primary-600" aria-label={showPassword ? 'Hide password' : 'Show password'} aria-pressed={showPassword}>
+                  {showPassword ? <EyeOff className="w-5 h-5" /> : <Eye className="w-5 h-5" />}
+                </button>
+              </div>
+            </div>
             <button type="submit" disabled={loading} className="btn-primary w-full">{loading ? 'Signing in…' : 'Sign in'}</button>
           </form>
           <p className="mt-6 text-center text-sm text-slate-500">Don&apos;t have an account?{' '}<Link href="/register" className="text-primary-600 font-medium hover:underline">Register</Link></p>
