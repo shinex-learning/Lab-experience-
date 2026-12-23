@@ -87,29 +87,72 @@ html.dark footer { background-color: #09090b !important; border-color: #27272a !
 html.dark .shadow-sm { --tw-shadow-color: rgb(0 0 0 / 0.25); }
 
 
-/* Equipment guide PDF: users can choose “Save as PDF” in the device print dialog. */
+/* Compact thermal-receipt style equipment guide for print-to-PDF. */
 .equipment-guide-print { display: none; }
 @media print {
-  @page { size: A4; margin: 18mm; }
-  body { background: #fff !important; color: #111827 !important; }
+  @page { size: 80mm auto; margin: 4mm; }
+  html, body {
+    width: 80mm !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #fff !important;
+    color: #111 !important;
+  }
   body * { visibility: hidden !important; }
   .equipment-guide-print, .equipment-guide-print * { visibility: visible !important; }
   .equipment-guide-print {
     display: block !important;
     position: absolute;
-    inset: 0;
-    width: 100%;
-    color: #111827 !important;
+    top: 0;
+    left: 0;
+    width: 72mm;
+    max-width: 72mm;
+    padding: 0;
+    margin: 0;
+    color: #111 !important;
     background: #fff !important;
     font-family: Arial, sans-serif;
-    font-size: 11pt;
-    line-height: 1.55;
+    font-size: 8.5pt;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
   }
-  .equipment-guide-print h1 { font-size: 20pt; font-weight: 700; margin: 0 0 18pt; }
-  .equipment-guide-print h2 { font-size: 16pt; font-weight: 700; margin: 0 0 12pt; }
-  .equipment-guide-print h3 { font-size: 12pt; font-weight: 700; margin: 18pt 0 6pt; }
-  .equipment-guide-print p { margin: 5pt 0; }
-  .equipment-guide-print ul { padding-left: 20pt; list-style: disc; }
-  .equipment-guide-print li { margin: 5pt 0; }
-  .equipment-guide-print .guide-note { margin-top: 22pt; padding-top: 10pt; border-top: 1px solid #9ca3af; font-size: 9pt; }
+  .equipment-guide-print h1 {
+    font-size: 12pt;
+    font-weight: 700;
+    text-align: center;
+    margin: 0 0 3mm;
+    padding: 0 0 2mm;
+    border-bottom: 1px dashed #555;
+    text-transform: uppercase;
+    letter-spacing: .2px;
+  }
+  .equipment-guide-print h2 {
+    font-size: 10pt;
+    font-weight: 700;
+    text-align: center;
+    margin: 0 0 3mm;
+  }
+  .equipment-guide-print p { margin: 1.2mm 0; }
+  .equipment-guide-print h3 {
+    font-size: 8.5pt;
+    font-weight: 700;
+    margin: 3mm 0 1.5mm;
+    padding-top: 2mm;
+    border-top: 1px dashed #777;
+    text-transform: uppercase;
+  }
+  .equipment-guide-print ul {
+    margin: 1mm 0 0;
+    padding-left: 4mm;
+    list-style: disc;
+  }
+  .equipment-guide-print li { margin: 1.2mm 0; }
+  .equipment-guide-print .guide-note {
+    margin-top: 3mm;
+    padding-top: 2mm;
+    border-top: 1px dashed #777;
+    font-size: 7pt;
+  }
+  .equipment-guide-print { page-break-inside: avoid; break-inside: avoid; }
 }
