@@ -3,12 +3,13 @@
 import { useEffect, useState } from 'react';
 import Navbar from '@/components/Navbar';
 import { groupMembersApi } from '@/lib/api';
-import { LockKeyhole, Plus, Pencil, Trash2, LogOut, Users } from 'lucide-react';
+import { Eye, EyeOff, LockKeyhole, Plus, Pencil, Trash2, LogOut, Users } from 'lucide-react';
 
 type Member = { id: string; name: string; matricNumber: string };
 
 export default function AdeshinaPage() {
   const [password, setPassword] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
   const [token, setToken] = useState('');
   const [members, setMembers] = useState<Member[]>([]);
   const [name, setName] = useState('');
@@ -64,7 +65,12 @@ export default function AdeshinaPage() {
           {!token ? (
             <form onSubmit={unlock} className="mt-6 space-y-4">
               <label className="block text-sm font-medium text-slate-700">Manager password</label>
-              <input type="password" value={password} onChange={(e) => setPassword(e.target.value)} className="input w-full" placeholder="Enter the private password" required autoComplete="current-password" />
+              <div className="relative">
+                <input type={showPassword ? 'text' : 'password'} value={password} onChange={(e) => setPassword(e.target.value)} className="input w-full pr-12" placeholder="Enter the private password" required autoComplete="current-password" />
+                <button type="button" onClick={() => setShowPassword((shown) => !shown)} className="absolute inset-y-0 right-0 flex items-center px-3 text-slate-500 hover:text-primary-600" aria-label={showPassword ? 'Hide password' : 'Show password'} aria-pressed={showPassword}>
+                  {showPassword ? <EyeOff className="w-5 h-5" /> : <Eye className="w-5 h-5" />}
+                </button>
+              </div>
               <button disabled={busy} className="btn-primary w-full justify-center"><LockKeyhole className="w-4 h-4" />{busy ? 'Checking...' : 'Unlock member manager'}</button>
             </form>
           ) : (
