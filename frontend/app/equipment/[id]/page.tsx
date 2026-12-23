@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import { useRouter, useParams } from 'next/navigation';
 import { useAuth } from '@/lib/auth';
 import Navbar from '@/components/Navbar';
+import { PageLoadingSkeleton } from '@/components/LoadingSkeleton';
 import { equipmentApi, bookingApi } from '@/lib/api';
 import { MapPin, Clock, CheckCircle } from 'lucide-react';
 
@@ -68,7 +69,7 @@ export default function EquipmentDetailPage() {
     return (
       <div className="min-h-screen bg-slate-50">
         <Navbar />
-        <div className="flex items-center justify-center py-32 text-slate-500">Loading…</div>
+        <PageLoadingSkeleton variant="cards" />
       </div>
     );
   }
