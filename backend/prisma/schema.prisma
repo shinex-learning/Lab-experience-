@@ -71,6 +71,7 @@ model User {
   fullName          String
   matricNumber      String?       @unique
   staffId           String?       @unique
+  department        String?
   role              Role
   status            AccountStatus @default(ACTIVE)
   barredReason      String?
