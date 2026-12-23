@@ -1,6 +1,7 @@
 import { Router } from 'express';
 import { authenticate, authorize, requireActiveAccount } from '../middleware/auth';
 import * as authCtrl from '../controllers/authController';
+import * as groupCtrl from '../controllers/groupMemberController';
 import * as bookingCtrl from '../controllers/bookingController';
 import * as equipmentCtrl from '../controllers/equipmentController';
 import * as labCtrl from '../controllers/laboratoryController';
@@ -15,6 +16,13 @@ router.post('/auth/login', authCtrl.loginValidators, authCtrl.login);
 router.get('/auth/profile', authenticate, authCtrl.getProfile);
 router.patch('/auth/profile', authenticate, requireActiveAccount, authCtrl.updateProfile);
 
+// ===== GROUP 12 MEMBER NAMES (separate from equipment/admin functions) =====
+router.get('/group-members', groupCtrl.listGroupMembers);
+router.post('/group-members/unlock', groupCtrl.unlockGroupManager);
+router.post('/group-members', groupCtrl.addGroupMember);
+router.patch('/group-members/:id', groupCtrl.updateGroupMember);
+router.delete('/group-members/:id', groupCtrl.deleteGroupMember);
+
 // ===== LABORATORIES =====
 router.get('/laboratories', authenticate, labCtrl.getAllLaboratories);
 router.get('/laboratories/:id', authenticate, labCtrl.getLaboratory);
@@ -25,25 +33,12 @@ router.patch('/laboratories/:id', authenticate, authorize('TECHNOLOGIST', 'ADMIN
 router.get('/equipment', authenticate, equipmentCtrl.getAllEquipment);
 router.get('/equipment/:id', authenticate, equipmentCtrl.getEquipment);
 router.get('/equipment/:id/availability', authenticate, equipmentCtrl.getAvailability);
-router.post(
-  '/equipment',
-  authenticate,
-  authorize('TECHNOLOGIST', 'ADMIN'),
-  equipmentCtrl.createEquipmentValidators,
-  equipmentCtrl.createEquipment
-);
+router.post('/equipment', authenticate, authorize('TECHNOLOGIST', 'ADMIN'), equipmentCtrl.createEquipmentValidators, equipmentCtrl.createEquipment);
 router.patch('/equipment/:id', authenticate, authorize('TECHNOLOGIST', 'ADMIN'), equipmentCtrl.updateEquipment);
 router.delete('/equipment/:id', authenticate, authorize('TECHNOLOGIST', 'ADMIN'), equipmentCtrl.deleteEquipment);
 
 // ===== BOOKINGS =====
-router.post(
-  '/bookings',
-  authenticate,
-  requireActiveAccount,
-  authorize('STUDENT', 'LECTURER'),
-  bookingCtrl.createBookingValidators,
-  bookingCtrl.createBooking
-);
+router.post('/bookings', authenticate, requireActiveAccount, authorize('STUDENT', 'LECTURER'), bookingCtrl.createBookingValidators, bookingCtrl.createBooking);
 router.get('/bookings/my', authenticate, bookingCtrl.getMyBookings);
 router.get('/bookings', authenticate, authorize('TECHNOLOGIST', 'ADMIN'), bookingCtrl.getAllBookings);
 router.get('/bookings/:id', authenticate, bookingCtrl.getBooking);
@@ -70,4 +65,3 @@ router.get('/users', authenticate, authorize('ADMIN'), authCtrl.listUsers);
 router.patch('/users/:userId/status', authenticate, authorize('ADMIN'), authCtrl.setAccountStatus);
 
 export default router;
-

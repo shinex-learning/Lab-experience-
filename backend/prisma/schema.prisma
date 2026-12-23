@@ -11,8 +11,6 @@ datasource db {
   url      = env("DATABASE_URL")
 }
 
-// ===== ENUMS =====
-
 enum Role {
   STUDENT
   LECTURER
@@ -67,38 +65,38 @@ enum FaultStatus {
   CLOSED
 }
 
-// ===== CORE DOMAIN MODELS (mapped from Java skeleton) =====
-
-// 1. User – Common user information, login, account status and barred-user management
 model User {
   id            String        @id @default(cuid())
   email         String        @unique
   passwordHash  String
   fullName      String
-  matricNumber  String?       @unique   // for students
-  staffId       String?       @unique   // for lecturers / technologists
+  matricNumber  String?       @unique
+  staffId       String?       @unique
   role          Role
   status        AccountStatus @default(ACTIVE)
   barredReason  String?
   barredAt      DateTime?
   createdAt     DateTime      @default(now())
   updatedAt     DateTime      @updatedAt
-
-  // Relations
   bookings      Booking[]     @relation("UserBookings")
   approvedBookings Booking[]  @relation("ApprovedBy")
   issuedBookings   Booking[]  @relation("IssuedBy")
   returnedBookings Booking[]  @relation("ReturnedBy")
   faultReports  FaultReport[] @relation("ReportedBy")
   resolvedFaults FaultReport[] @relation("ResolvedBy")
-
   @@map("users")
 }
 
-// 2. Student & 3. Lecturer – specialised via Role on User
-// (kept as single User table with role discrimination for clean web architecture)
+model GroupMember {
+  id        String   @id @default(cuid())
+  name      String
+  sortOrder Int      @default(0)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  @@index([sortOrder, name])
+  @@map("group_members")
+}
 
-// 4. Equipment – Equipment information, location, condition, status and availability
 model Equipment {
   id            String             @id @default(cuid())
   name          String
@@ -106,22 +104,19 @@ model Equipment {
   serialNumber  String             @unique
   category      String?
   laboratoryId  String
-  location      String             // detailed location inside lab
+  location      String
   status        EquipmentStatus    @default(AVAILABLE)
   condition     EquipmentCondition @default(GOOD)
   purchaseDate  DateTime?
   lastMaintained DateTime?
   createdAt     DateTime           @default(now())
   updatedAt     DateTime           @updatedAt
-
   laboratory    Laboratory         @relation(fields: [laboratoryId], references: [id])
   bookings      Booking[]
   faultReports  FaultReport[]
-
   @@map("equipment")
 }
 
-// 5. Laboratory – Laboratory information and associated equipment
 model Laboratory {
   id          String      @id @default(cuid())
   name        String      @unique
@@ -132,24 +127,18 @@ model Laboratory {
   description String?
   createdAt   DateTime    @default(now())
   updatedAt   DateTime    @updatedAt
-
   equipment   Equipment[]
-
   @@map("laboratories")
 }
 
-// 6. TimeSlot – Booking dates, start times, end times and availability checks
-// Implemented as fields on Booking for practicality; availability checked via service layer
-
-// 7. Booking – Booking requests, statuses, approvals, rejection, issue, return and cancellation
 model Booking {
   id              String        @id @default(cuid())
   userId          String
   equipmentId     String
   purpose         String
-  bookingDate     DateTime      // the date of the booking
-  startTime       String        // e.g. "09:00"
-  endTime         String        // e.g. "11:00"
+  bookingDate     DateTime
+  startTime       String
+  endTime         String
   status          BookingStatus @default(PENDING)
   rejectionReason String?
   issuedAt        DateTime?
@@ -158,8 +147,6 @@ model Booking {
   notes           String?
   createdAt       DateTime      @default(now())
   updatedAt       DateTime      @updatedAt
-
-  // Relations
   user            User          @relation("UserBookings", fields: [userId], references: [id])
   equipment       Equipment     @relation(fields: [equipmentId], references: [id])
   approvedBy      User?         @relation("ApprovedBy", fields: [approvedById], references: [id])
@@ -168,15 +155,11 @@ model Booking {
   issuedById      String?
   returnedBy      User?         @relation("ReturnedBy", fields: [returnedById], references: [id])
   returnedById    String?
-
   @@index([equipmentId, bookingDate, status])
   @@index([userId])
   @@map("bookings")
 }
 
-// 9. LaboratoryTechnologist – managed via Role.TECHNOLOGIST on User
-
-// 10. FaultReport – Records equipment faults, descriptions, severity and status
 model FaultReport {
   id            String        @id @default(cuid())
   equipmentId   String
@@ -189,16 +172,9 @@ model FaultReport {
   resolvedAt    DateTime?
   createdAt     DateTime      @default(now())
   updatedAt     DateTime      @updatedAt
-
   equipment     Equipment     @relation(fields: [equipmentId], references: [id])
   reportedBy    User          @relation("ReportedBy", fields: [reportedById], references: [id])
   resolvedBy    User?         @relation("ResolvedBy", fields: [resolvedById], references: [id])
-
   @@map("fault_reports")
   @@index([equipmentId, status])
 }
-
-// 11. Report – Holds generated report information and summaries
-// Implemented as query endpoints rather than stored rows (dynamic reports from live data)
-
-
