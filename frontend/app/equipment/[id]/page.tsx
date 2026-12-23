@@ -6,7 +6,7 @@ import { useAuth } from '@/lib/auth';
 import Navbar from '@/components/Navbar';
 import { PageLoadingSkeleton } from '@/components/LoadingSkeleton';
 import { equipmentApi, bookingApi } from '@/lib/api';
-import { MapPin, Clock, CheckCircle } from 'lucide-react';
+import { MapPin, Clock, FileDown } from 'lucide-react';
 
 export default function EquipmentDetailPage() {
   const { id } = useParams();
@@ -90,8 +90,35 @@ export default function EquipmentDetailPage() {
   return (
     <div className="min-h-screen bg-slate-50">
       <Navbar />
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        <div className="card p-6 mb-6">
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8 equipment-page-content">
+        <div className="equipment-guide-print">
+          <h1>Laboratory Equipment Guide</h1>
+          <h2>{equipment.name}</h2>
+          <p><strong>Serial number:</strong> {equipment.serialNumber}</p>
+          <p><strong>Category:</strong> {equipment.category || 'Not specified'}</p>
+          <p><strong>Laboratory:</strong> {equipment.laboratory?.name || 'Not specified'}</p>
+          <p><strong>Location:</strong> {equipment.location || 'Not specified'}</p>
+          <p><strong>Condition:</strong> {equipment.condition}</p>
+          <p><strong>Status:</strong> {equipment.status}</p>
+          <h3>Description</h3>
+          <p>{equipment.description || 'No equipment description has been provided.'}</p>
+          <h3>Safe-use reminders</h3>
+          <ul>
+            <li>Read the manufacturer’s manual and follow the instructions approved by the laboratory.</li>
+            <li>Ask the lecturer or laboratory technologist for a demonstration before using unfamiliar equipment.</li>
+            <li>Use the required personal protective equipment and follow laboratory safety rules.</li>
+            <li>Check the equipment for visible damage before use. Do not use equipment marked faulty or under maintenance.</li>
+            <li>Report damage, unusual operation or safety concerns to the laboratory technologist immediately.</li>
+            <li>Use the equipment only for its intended purpose and only when authorized.</li>
+          </ul>
+          <p className="guide-note">This guide contains the equipment record currently stored in the Lab Experience system and general safety reminders. It does not replace the manufacturer’s manual, local laboratory procedures or staff instruction.</p>
+        </div>
+        <div className="card p-6 mb-6 equipment-screen-content">
+          <div className="flex justify-end mb-4">
+            <button type="button" onClick={() => window.print()} className="btn-primary">
+              <FileDown className="w-4 h-4" /> Download Equipment Guide (PDF)
+            </button>
+          </div>
           <div className="flex flex-wrap items-start justify-between gap-4">
             <div>
               <h1 className="text-2xl font-bold text-slate-900">{equipment.name}</h1>
