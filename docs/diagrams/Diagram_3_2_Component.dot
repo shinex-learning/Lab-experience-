@@ -1,0 +1,14 @@
+digraph ComponentDiagram {
+  bgcolor=white fontcolor="#183B4A" fontname=Helvetica fontsize=18 label="TASK 8(a) — COMPONENT DIAGRAM" labelloc=t nodesep=0.45 pad=0.25 rankdir=TB ranksep=0.7 splines=ortho
+  node [color="#2F6872" fillcolor="#EAF1F3" fontname=Helvetica fontsize=10 margin="0.15,0.12" penwidth=1.4 shape=component style=filled]
+  edge [arrowsize=0.75 color="#2F6872" fontname=Helvetica fontsize=8 penwidth=1.35]
+  ui [label="User Interface\nprovides: IUserAccess\nrequires: IBooking, IEquipment"]
+  ctl [label="BookingController\nprovides: IBooking"]
+  book [label="Booking Service\nprovides: IBookingOperations\nrequires: IBookingRepository, INotifier"]
+  equip [label="Equipment Service\nprovides: IEquipment\nrequires: IEquipmentRepository"]
+  repo [label="Data Access\nprovides: IRepository\nrequires: IDatabase"]
+  notify [label="Notification Service\nprovides: INotifier\nrequires: IMessageGateway"]
+  db [label="Database Adapter\nprovides: IDatabase"]
+  gateway [label="Message Gateway\nprovides: IMessageGateway"]
+  ui -> ctl [label="requires IBooking"]; ui -> equip [label="requires IEquipment"]; ctl -> book [label="delegates booking"]; book -> repo [label="requires repository"]; equip -> repo [label="requires repository"]; book -> notify [label="requires notifier"]; repo -> db [label="requires database"]; notify -> gateway [label="requires gateway"];
+}
