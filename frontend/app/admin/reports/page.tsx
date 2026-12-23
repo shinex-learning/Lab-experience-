@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { useAuth } from '@/lib/auth';
 import Navbar from '@/components/Navbar';
+import { PageLoadingSkeleton } from '@/components/LoadingSkeleton';
 import { reportApi } from '@/lib/api';
 
 export default function ReportsPage() {
@@ -35,7 +36,7 @@ export default function ReportsPage() {
     return (
       <div className="min-h-screen bg-slate-50">
         <Navbar />
-        <div className="flex items-center justify-center py-32 text-slate-500">Loading…</div>
+        <PageLoadingSkeleton variant="cards" />
       </div>
     );
   }
