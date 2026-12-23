@@ -88,7 +88,10 @@ export default function Navbar() {
       </div>
       {open && (
         <div className="space-y-1 border-t border-slate-200 bg-white px-4 py-3 dark:border-zinc-800 dark:bg-zinc-950 md:hidden">
-          {links.map((l) => <Link key={l.href} href={l.href} onClick={() => setOpen(false)} className="block rounded-lg px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 dark:text-zinc-200 dark:hover:bg-zinc-800">{l.label}</Link>)}
+          {links.map((l) => {
+            const active = pathname === l.href || pathname.startsWith(`${l.href}/`);
+            return <Link key={l.href} href={l.href} onClick={() => setOpen(false)} aria-current={active ? 'page' : undefined} className={clsx('block rounded-lg border-l-4 px-3 py-3 text-sm font-semibold transition-colors', active ? 'border-primary-600 bg-primary-50 text-primary-800 dark:border-blue-400 dark:bg-blue-950/80 dark:text-blue-200' : 'border-transparent text-slate-700 hover:bg-slate-50 dark:text-zinc-200 dark:hover:bg-zinc-800')}>{l.label}</Link>;
+          })}
           {isAuthenticated ? (
             <button onClick={logout} className="w-full px-3 py-2 text-left text-sm text-red-600">Logout</button>
           ) : (
