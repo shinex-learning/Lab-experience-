@@ -41,7 +41,7 @@ This archive retains its existing web architecture. The project ZIP does not inc
 
 6. Open http://localhost:3000. The API health endpoint is http://localhost:5000/health.
 
-Public sign-up creates student accounts. To create the first administrator, run `npm run create-admin` from `backend` with `ADMIN_EMAIL`, `ADMIN_FULL_NAME`, and a unique `ADMIN_PASSWORD` of at least 12 characters set in the environment. This command refuses to change an existing account. Create lecturer and technologist accounts through a trusted database provisioning process; public sign-up cannot select those roles.
+Public sign-up creates student accounts. To create the initial Platform Owner account, run `npm run create-platform-owner` from `backend` with `PLATFORM_OWNER_EMAIL`, `PLATFORM_OWNER_FULL_NAME`, and a unique `PLATFORM_OWNER_INITIAL_PASSWORD` of at least 12 characters set in the environment. The account has the internal `ADMIN` role for authorization, but the user-facing title is Platform Owner. This command refuses to change an existing account. This command refuses to change an existing account. Create lecturer and technologist accounts through a trusted database provisioning process; public sign-up cannot select those roles.
 
 ## Features
 
@@ -84,7 +84,7 @@ No deployment has been performed by this project preparation.
 
 ## Security notes and limitations
 
-The API checks roles server-side and returns generic messages for unexpected server errors. JWTs are currently held by the frontend in browser local storage and sent as bearer tokens; a future security improvement is an HttpOnly cookie session. Admin role assignment is not exposed as a public registration option. Use a trusted process to create the first admin account. The application includes profile name editing, administrator account status management, and a fault reporting page. Lecturer and technologist account provisioning still requires a trusted database operation.
+The API checks roles server-side and returns generic messages for unexpected server errors. JWTs are currently held by the frontend in browser local storage and sent as bearer tokens; a future security improvement is an HttpOnly cookie session. Admin role assignment is not exposed as a public registration option. Use a trusted process to create the first admin account. The application includes profile name editing, administrator account status management, and a fault reporting page. Lecturer and technologist account provisioning still requires a trusted database operation. The Platform Owner is the only account intended to control privileged account setup; do not expose its setup secrets in frontend variables or public documentation.
 
 ## Checks
 

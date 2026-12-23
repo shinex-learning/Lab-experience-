@@ -4,6 +4,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { useAuth } from '@/lib/auth';
 import Navbar from '@/components/Navbar';
+import { PageLoadingSkeleton } from '@/components/LoadingSkeleton';
 import { bookingApi } from '@/lib/api';
 
 const statusColor: Record<string, string> = {
@@ -63,7 +64,7 @@ export default function AdminBookingsPage() {
     return (
       <div className="min-h-screen bg-slate-50">
         <Navbar />
-        <div className="flex items-center justify-center py-32 text-slate-500">Loading…</div>
+        <PageLoadingSkeleton variant="cards" />
       </div>
     );
   }

@@ -7,6 +7,7 @@ import { useAuth } from '@/lib/auth';
 import Navbar from '@/components/Navbar';
 import { equipmentApi, labApi } from '@/lib/api';
 import { FlaskConical, MapPin, Search } from 'lucide-react';
+import { PageLoadingSkeleton } from '@/components/LoadingSkeleton';
 
 const statusBadge: Record<string, string> = {
   AVAILABLE: 'bg-emerald-100 text-emerald-800',
@@ -56,7 +57,7 @@ export default function EquipmentPage() {
     return (
       <div className="min-h-screen bg-slate-50">
         <Navbar />
-        <div className="flex items-center justify-center py-32 text-slate-500">Loading…</div>
+        <PageLoadingSkeleton variant="cards" />
       </div>
     );
   }
