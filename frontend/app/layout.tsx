@@ -6,15 +6,15 @@ const siteUrl = 'https://lab-experience-app-eta.vercel.app';
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: 'Laboratory Experience',
+  title: 'Scenario 12 Equipment Booking',
   description:
     'A laboratory management system for students, lecturers and laboratory technologists. Explore laboratory records, equipment and related workflows.',
-  applicationName: 'Laboratory Experience',
+  applicationName: 'Scenario 12 Equipment Booking',
   openGraph: {
     type: 'website',
     url: siteUrl,
-    siteName: 'Laboratory Experience',
-    title: 'Laboratory Experience',
+    siteName: 'Scenario 12 Equipment Booking',
+    title: 'Scenario 12 Equipment Booking',
     description:
       'A digital platform for laboratory management, equipment records and laboratory workflows.',
     images: [
@@ -22,13 +22,13 @@ export const metadata: Metadata = {
         url: '/opengraph-image',
         width: 1200,
         height: 630,
-        alt: 'Laboratory Experience – SEN 311 Scenario 12',
+        alt: 'Scenario 12 Equipment Booking',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Laboratory Experience',
+    title: 'Scenario 12 Equipment Booking',
     description:
       'A digital platform for laboratory management, equipment records and laboratory workflows.',
     images: ['/opengraph-image'],

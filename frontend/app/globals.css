@@ -2,39 +2,52 @@
 @tailwind components;
 @tailwind utilities;
 
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
 
 :root {
   color-scheme: light;
-  --foreground: #0f172a;
-  --background: #f8fafc;
+  --app-bg: #f3f7fd;
+  --app-surface: #ffffff;
+  --app-surface-raised: #f8fbff;
+  --app-text: #14243a;
+  --app-muted: #64758b;
+  --app-border: #dce6f2;
+  --app-primary: #2878d0;
+  --app-primary-hover: #1d63b2;
+  --app-shadow: 0 8px 28px rgb(21 54 91 / 0.06);
 }
 
 html.dark {
   color-scheme: dark;
-  --foreground: #f8fafc;
-  --background: #09090b;
+  --app-bg: #071426;
+  --app-surface: #0d2038;
+  --app-surface-raised: #122b48;
+  --app-text: #edf4ff;
+  --app-muted: #a4b7cf;
+  --app-border: #203b5b;
+  --app-primary: #66aaf5;
+  --app-primary-hover: #8bc1ff;
+  --app-shadow: 0 12px 32px rgb(0 0 0 / 0.2);
 }
 
-html { min-height: 100%; }
-
+html { min-height: 100%; background: var(--app-bg); }
 body {
   min-height: 100vh;
-  color: var(--foreground);
-  background: var(--background);
+  color: var(--app-text);
+  background: var(--app-bg);
   font-family: 'Inter', system-ui, sans-serif;
   transition: background-color 180ms ease, color 180ms ease;
 }
 
 @layer components {
   .btn {
-    @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-sm font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2 disabled:opacity-50 disabled:pointer-events-none;
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition-all focus:outline-none focus:ring-2 focus:ring-offset-2 disabled:opacity-50 disabled:pointer-events-none;
   }
   .btn-primary {
-    @apply btn bg-primary-600 text-white hover:bg-primary-700 focus:ring-primary-500;
+    @apply btn bg-primary-600 text-white shadow-sm hover:bg-primary-700 focus:ring-primary-500;
   }
   .btn-secondary {
-    @apply btn bg-white text-slate-700 border border-slate-300 hover:bg-slate-50 focus:ring-primary-500;
+    @apply btn border border-slate-300 bg-white text-slate-700 hover:bg-slate-50 focus:ring-primary-500;
   }
   .btn-danger {
     @apply btn bg-red-600 text-white hover:bg-red-700 focus:ring-red-500;
@@ -43,79 +56,117 @@ body {
     @apply btn bg-emerald-600 text-white hover:bg-emerald-700 focus:ring-emerald-500;
   }
   .card {
-    @apply bg-white rounded-xl border border-slate-200 shadow-sm;
+    @apply rounded-2xl border border-slate-200 bg-white shadow-sm;
+    box-shadow: var(--app-shadow);
   }
   .input {
-    @apply w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-primary-500 focus:outline-none focus:ring-2 focus:ring-primary-500/20;
+    @apply w-full rounded-xl border border-slate-300 bg-white px-3.5 py-3 text-sm text-slate-900 placeholder:text-slate-400 transition-colors focus:border-primary-500 focus:outline-none focus:ring-2 focus:ring-primary-500/20;
   }
   .label {
-    @apply block text-sm font-medium text-slate-700 mb-1.5;
+    @apply mb-1.5 block text-sm font-semibold text-slate-700;
   }
   .badge {
-    @apply inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium;
+    @apply inline-flex items-center rounded-full px-2.5 py-1 text-xs font-bold tracking-wide;
   }
 }
 
-html.dark body,
-html.dark .bg-slate-50 { background-color: #09090b !important; color: #f4f4f5; }
+/* Shared theme tokens cover pages and older utility-based components. */
+html.dark body { background: var(--app-bg); color: var(--app-text); }
+html.dark .bg-slate-50 { background-color: var(--app-bg) !important; }
 html.dark .bg-white,
-html.dark .card { background-color: #18181b !important; border-color: #27272a !important; color: #f4f4f5; }
-html.dark .bg-slate-100 { background-color: #27272a !important; }
-html.dark .bg-slate-200 { background-color: #303036 !important; }
-html.dark .border-slate-200,
-html.dark .border-slate-300 { border-color: #3f3f46 !important; }
+html.dark .card { background-color: var(--app-surface) !important; border-color: var(--app-border) !important; color: var(--app-text); }
+html.dark .bg-slate-100 { background-color: var(--app-surface-raised) !important; }
+html.dark .bg-slate-200 { background-color: #1a3553 !important; }
+html.dark .bg-primary-50,
+html.dark .bg-primary-100 { background-color: #15375a !important; }
+html.dark .text-slate-950,
 html.dark .text-slate-900,
 html.dark .text-slate-800,
-html.dark .text-slate-700 { color: #f4f4f5 !important; }
+html.dark .text-slate-700 { color: var(--app-text) !important; }
 html.dark .text-slate-600,
-html.dark .text-slate-500 { color: #a1a1aa !important; }
+html.dark .text-slate-500 { color: var(--app-muted) !important; }
+html.dark .text-slate-400,
+html.dark .text-slate-300 { color: #8da5c1 !important; }
+html.dark .text-primary-700,
+html.dark .text-primary-600 { color: #8fc3ff !important; }
+html.dark .border-slate-100,
+html.dark .border-slate-200,
+html.dark .border-slate-300,
+html.dark .divide-slate-100 > :not([hidden]) ~ :not([hidden]),
+html.dark .divide-slate-200 > :not([hidden]) ~ :not([hidden]) { border-color: var(--app-border) !important; }
 html.dark .input,
 html.dark input,
 html.dark select,
 html.dark textarea {
-  background-color: #09090b !important;
-  color: #ffffff !important;
-  border-color: #3f3f46 !important;
+  color-scheme: dark;
+  background-color: #08182b !important;
+  color: #edf4ff !important;
+  border-color: #315171 !important;
 }
+html.dark select option { background: #0d2038; color: #edf4ff; }
 html.dark input::placeholder,
-html.dark textarea::placeholder { color: #71717a !important; }
-html.dark .btn-secondary { background-color: #27272a !important; color: #f4f4f5 !important; border-color: #3f3f46 !important; }
-html.dark .hover\\:bg-slate-50:hover { background-color: #27272a !important; }
-html.dark .bg-red-50 { background-color: #450a0a !important; }
-html.dark .border-red-100 { border-color: #7f1d1d !important; }
-html.dark footer { background-color: #09090b !important; border-color: #27272a !important; }
-html.dark .shadow-sm { --tw-shadow-color: rgb(0 0 0 / 0.25); }
-
-
-/* Equipment guide PDF: users can choose “Save as PDF” in the device print dialog. */
-.equipment-guide-print { display: none; }
-@media print {
-  @page { size: A4; margin: 18mm; }
-  body { background: #fff !important; color: #111827 !important; }
-  body * { visibility: hidden !important; }
-  .equipment-guide-print, .equipment-guide-print * { visibility: visible !important; }
-  .equipment-guide-print {
-    display: block !important;
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    color: #111827 !important;
-    background: #fff !important;
-    font-family: Arial, sans-serif;
-    font-size: 11pt;
-    line-height: 1.55;
-  }
-  .equipment-guide-print h1 { font-size: 20pt; font-weight: 700; margin: 0 0 18pt; }
-  .equipment-guide-print h2 { font-size: 16pt; font-weight: 700; margin: 0 0 12pt; }
-  .equipment-guide-print h3 { font-size: 12pt; font-weight: 700; margin: 18pt 0 6pt; }
-  .equipment-guide-print p { margin: 5pt 0; }
-  .equipment-guide-print ul { padding-left: 20pt; list-style: disc; }
-  .equipment-guide-print li { margin: 5pt 0; }
-  .equipment-guide-print .guide-note { margin-top: 22pt; padding-top: 10pt; border-top: 1px solid #9ca3af; font-size: 9pt; }
+html.dark textarea::placeholder { color: #829ab7 !important; }
+html.dark .label { color: #c8d7e9 !important; }
+html.dark .btn-secondary {
+  background-color: #173452 !important;
+  color: #edf4ff !important;
+  border-color: #315171 !important;
 }
+html.dark .btn-secondary:hover { background-color: #20476e !important; }
+html.dark .hover\\:bg-slate-50:hover { background-color: #142f4d !important; }
+html.dark .hover\\:bg-slate-100:hover { background-color: #1a3a5c !important; }
+html.dark .hover\\:bg-white:hover { background-color: #173452 !important; }
+html.dark .bg-red-50 { background-color: #3b1d2a !important; }
+html.dark .border-red-100,
+html.dark .border-red-200 { border-color: #71384a !important; }
+html.dark .text-red-700,
+html.dark .text-red-600 { color: #ff9aa9 !important; }
+html.dark .bg-amber-50 { background-color: #3a2d17 !important; }
+html.dark .text-amber-800,
+html.dark .text-amber-700 { color: #f7cf80 !important; }
+html.dark .border-amber-100 { border-color: #725526 !important; }
+html.dark .bg-blue-100 { background-color: #173b60 !important; }
+html.dark .bg-amber-100 { background-color: #463719 !important; }
+html.dark .text-amber-800 { color: #f5d28b !important; }
+html.dark .bg-red-100 { background-color: #482331 !important; }
+html.dark .text-red-800 { color: #ffabb7 !important; }
+html.dark .bg-emerald-100 { background-color: #153e36 !important; }
+html.dark .text-emerald-800 { color: #91e2c2 !important; }
+html.dark .bg-purple-100 { background-color: #382650 !important; }
+html.dark .text-purple-800 { color: #d4b5ff !important; }
+html.dark .bg-emerald-50 { background-color: #153e36 !important; }
+html.dark .text-emerald-700 { color: #91e2c2 !important; }
+html.dark .border-emerald-100 { border-color: #285d4f !important; }
+html.dark .bg-amber-50 { background-color: #3a2d17 !important; }
+html.dark .text-amber-700 { color: #f7cf80 !important; }
+html.dark .border-amber-100 { border-color: #725526 !important; }
+html.dark .bg-red-50 { background-color: #3b1d2a !important; }
+html.dark .text-red-700 { color: #ff9aa9 !important; }
+html.dark .border-red-100 { border-color: #71384a !important; }
+html.dark .text-primary-800 { color: #a9d2ff !important; }
+html.dark .text-blue-800 { color: #a9d2ff !important; }
+html.dark .bg-purple-100 { background-color: #382650 !important; }
+html.dark .text-purple-800 { color: #d4b5ff !important; }
+html.dark .bg-emerald-100 { background-color: #153e36 !important; }
+html.dark .text-emerald-800 { color: #91e2c2 !important; }
+html.dark .bg-slate-100 { background-color: #18324e !important; }
+html.dark .text-slate-600 { color: #b4c5d9 !important; }
+html.dark footer { background-color: #061326; border-color: var(--app-border); color: #91a8c3; }
+html.dark .shadow-sm { --tw-shadow-color: rgb(0 0 0 / 0.22); }
 
+/* Tables share one readable treatment in both themes. */
+table { border-collapse: separate; border-spacing: 0; }
+thead { color: #344b66; }
+tbody tr { transition: background-color 140ms ease; }
+html.dark thead,
+html.dark thead.bg-slate-50 { background: #122b48 !important; color: #dceaff !important; }
+html.dark th { color: #dceaff !important; }
+html.dark td { color: #c7d6e8; }
+html.dark tbody tr:hover { background: #112b47; }
+html.dark .divide-y > :not([hidden]) ~ :not([hidden]) { border-color: var(--app-border) !important; }
 
-/* Application manual: clean screen preview and A4 PDF output. */
+/* Equipment guide and manual are screen-theme aware, but their exported PDFs are not. */
+.equipment-guide-print { display: none; }
 .manual-section h2 { font-size: 1.1rem; font-weight: 800; margin-bottom: .65rem; color: #1d4ed8; }
 .manual-section p { margin: .55rem 0; line-height: 1.7; }
 .manual-section ol, .manual-section ul { margin: .65rem 0; padding-left: 1.4rem; }
@@ -124,10 +175,18 @@ html.dark .shadow-sm { --tw-shadow-color: rgb(0 0 0 / 0.25); }
 .manual-section li { margin: .45rem 0; line-height: 1.65; }
 .manual-members { width: 100%; border-collapse: collapse; margin-top: .8rem; font-size: .88rem; }
 .manual-members th, .manual-members td { border: 1px solid #cbd5e1; padding: .55rem .65rem; text-align: left; }
-.manual-members th { background: #eff6ff; font-weight: 800; }
+.manual-members th { background: #eff6ff; color: #17365d; font-weight: 800; }
+.manual-members td { color: #172b43; }
+
 @media print {
   @page { size: A4; margin: 16mm 15mm; }
-  html, body { background: #fff !important; color: #111827 !important; }
+  html, body {
+    color-scheme: light !important;
+    background: #ffffff !important;
+    color: #172033 !important;
+    print-color-adjust: exact !important;
+    -webkit-print-color-adjust: exact !important;
+  }
   body * { visibility: hidden !important; }
   .application-manual-print, .application-manual-print * { visibility: visible !important; }
   .application-manual-print {
@@ -138,17 +197,58 @@ html.dark .shadow-sm { --tw-shadow-color: rgb(0 0 0 / 0.25); }
     max-width: none !important;
     padding: 0 !important;
     margin: 0 !important;
-    color: #111827 !important;
-    background: #fff !important;
+    color: #172033 !important;
+    background: #ffffff !important;
     font-family: Georgia, 'Times New Roman', serif !important;
     font-size: 10.5pt !important;
     line-height: 1.5 !important;
   }
+  .application-manual-print * {
+    color: #172033 !important;
+    background-color: transparent !important;
+    border-color: #cbd5e1 !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+  }
   .application-manual-screen-only, nav, header nav { display: none !important; }
-  .application-manual-print h1 { font-size: 25pt !important; }
-  .application-manual-print .manual-section { break-inside: avoid; page-break-inside: avoid; }
-  .manual-section h2 { color: #1d4ed8 !important; font-size: 13pt !important; }
-  .manual-members th { background: #eff6ff !important; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
-  .manual-members tr { break-inside: avoid; page-break-inside: avoid; }
-  .manual-footer { color: #64748b !important; }
+  .application-manual-print h1 { color: #10243e !important; font-size: 25pt !important; }
+  .application-manual-print .manual-section { break-inside: auto; page-break-inside: auto; }
+  .application-manual-print .manual-section h2 { color: #1d4ed8 !important; font-size: 13pt !important; }
+  .application-manual-print header { border-bottom: 4px solid #1d4ed8 !important; }
+  .application-manual-print header > div:last-child {
+    background: #eff6ff !important;
+    border: 1px solid #dbeafe !important;
+    border-radius: 8px !important;
+  }
+  .application-manual-print .manual-members { border-collapse: collapse !important; }
+  .application-manual-print .manual-members th {
+    color: #17365d !important;
+    background: #eaf2ff !important;
+    border: 1px solid #9fb7d2 !important;
+    print-color-adjust: exact !important;
+    -webkit-print-color-adjust: exact !important;
+  }
+  .application-manual-print .manual-members td { color: #172b43 !important; border: 1px solid #9fb7d2 !important; }
+  .application-manual-print .manual-members tr { break-inside: avoid; page-break-inside: avoid; }
+  .application-manual-print .manual-footer { color: #64748b !important; border-top: 1px solid #cbd5e1 !important; }
+  .equipment-guide-print, .equipment-guide-print * { visibility: visible !important; }
+  .equipment-guide-print {
+    display: block !important;
+    position: absolute !important;
+    inset: 0 !important;
+    width: 100% !important;
+    color: #172033 !important;
+    background: #ffffff !important;
+    font-family: Arial, sans-serif !important;
+    font-size: 11pt !important;
+    line-height: 1.55 !important;
+  }
+  .equipment-guide-print * { color: #172033 !important; background: transparent !important; }
+  .equipment-guide-print h1 { font-size: 20pt !important; font-weight: 700; margin: 0 0 18pt; }
+  .equipment-guide-print h2 { font-size: 16pt !important; font-weight: 700; margin: 0 0 12pt; }
+  .equipment-guide-print h3 { font-size: 12pt !important; font-weight: 700; margin: 18pt 0 6pt; }
+  .equipment-guide-print p { margin: 5pt 0; }
+  .equipment-guide-print ul { padding-left: 20pt; list-style: disc; }
+  .equipment-guide-print li { margin: 5pt 0; }
+  .equipment-guide-print .guide-note { margin-top: 22pt; padding-top: 10pt; border-top: 1px solid #9ca3af; font-size: 9pt; }
 }

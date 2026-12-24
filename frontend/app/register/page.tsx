@@ -72,7 +72,7 @@ export default function RegisterPage() {
             </div>
             <button type="submit" disabled={loading} className="btn-primary w-full">{loading ? 'Creating account…' : 'Register'}</button>
           </form>
-          <p className="mt-6 text-center text-sm text-slate-500">Are you a lecturer or technologist?{' '}<Link href="/staff/register" className="text-primary-600 font-medium hover:underline">Apply as staff</Link></p>\n          <p className="mt-3 text-center text-sm text-slate-500">Already have an account?{' '}<Link href="/login" className="text-primary-600 font-medium hover:underline">Sign in</Link></p>
+          <p className="mt-6 text-center text-sm text-slate-500">Already have an account?{' '}<Link href="/login" className="font-semibold text-primary-600 hover:underline">Sign in</Link></p>
         </div>
       </div>
     </div>
