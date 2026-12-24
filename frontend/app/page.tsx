@@ -17,7 +17,7 @@ const features = [
 ];
 
 function initials(name: string) {
-  return name.trim().split(/\\s+/).slice(0, 2).map((part) => part[0] || '').join('').toUpperCase();
+  return name.trim().split(/\s+/).slice(0, 2).map((part) => part[0] || '').join('').toUpperCase();
 }
 
 export default function HomePage() {
