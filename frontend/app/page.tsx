@@ -41,8 +41,8 @@ export default function HomePage() {
                 <span className="h-2 w-2 rounded-full bg-[#3988ed]" /> SCENARIO 12
               </p>
               <h1 className="text-4xl font-extrabold leading-[1.08] tracking-tight text-[#10243e] sm:text-5xl md:text-6xl dark:text-white">
-                Laboratory Equipment
-                <span className="mt-2 block text-[#276fc2] dark:text-[#73b5ff]">Booking &amp; Management</span>
+                Equipment Booking
+                <span className="mt-2 block text-[#276fc2] dark:text-[#73b5ff]">Management System</span>
               </h1>
               <p className="mt-6 max-w-2xl text-base leading-8 text-[#536984] sm:text-lg dark:text-[#b2c3d9]">
                 A central place for students and lecturers to discover laboratory equipment, request bookings and follow equipment activities, while supporting organised laboratory management.
@@ -130,6 +130,27 @@ export default function HomePage() {
 
 
 
+        <section className="mx-auto max-w-7xl px-5 pb-2 pt-8 sm:px-8 lg:px-10" aria-labelledby="project-details-heading">
+          <div className="grid max-w-5xl gap-3 rounded-2xl border border-[#dce6f2] bg-white p-5 shadow-sm dark:border-[#25415f] dark:bg-[#0d2038] sm:grid-cols-2 sm:p-6">
+            <div className="sm:col-span-2">
+              <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#286fbe] dark:text-[#8fc2ff]">PROJECT DETAILS</p>
+              <h2 id="project-details-heading" className="mt-2 text-2xl font-extrabold text-[#10243e] dark:text-white">Equipment Booking</h2>
+            </div>
+            <div className="rounded-xl bg-[#f3f7fd] p-4 dark:bg-[#102743]">
+              <p className="text-xs font-bold uppercase tracking-wider text-[#71849d] dark:text-[#9bb0c8]">Code</p>
+              <p className="mt-1 font-extrabold text-[#17304f] dark:text-[#f0f6ff]">SEN 311</p>
+            </div>
+            <div className="rounded-xl bg-[#f3f7fd] p-4 dark:bg-[#102743]">
+              <p className="text-xs font-bold uppercase tracking-wider text-[#71849d] dark:text-[#9bb0c8]">Course Title</p>
+              <p className="mt-1 font-extrabold text-[#17304f] dark:text-[#f0f6ff]">OBJECT ORIENTED ANALYSIS AND DESIGN</p>
+            </div>
+            <div className="rounded-xl bg-[#f3f7fd] p-4 dark:bg-[#102743] sm:col-span-2">
+              <p className="text-xs font-bold uppercase tracking-wider text-[#71849d] dark:text-[#9bb0c8]">Lecturer in Charge</p>
+              <p className="mt-1 font-extrabold text-[#17304f] dark:text-[#f0f6ff]">DR OMILABU</p>
+            </div>
+          </div>
+        </section>
+
         <section className="mx-auto max-w-7xl px-5 pb-16 pt-12 sm:px-8 lg:px-10" aria-labelledby="group-team-heading">
           <div className="max-w-4xl">
             <div className="flex items-center gap-3">
@@ -137,12 +158,12 @@ export default function HomePage() {
               <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#286fbe] dark:text-[#8fc2ff]">SCENARIO 12</p>
             </div>
             <h2 id="group-team-heading" className="mt-3 text-3xl font-extrabold tracking-tight text-[#10243e] dark:text-white">Meet Group 12</h2>
-            <p className="mt-3 max-w-2xl text-base leading-7 text-[#536984] dark:text-[#b2c3d9]">The students who worked together on the Laboratory Experience project.</p>
+            <p className="mt-3 max-w-2xl text-base leading-7 text-[#536984] dark:text-[#b2c3d9]">The students who worked together on the Equipment Booking project.</p>
           </div>
           {membersLoading ? (
-            <div className="mt-8 max-w-4xl divide-y divide-[#dce6f2] dark:divide-[#203b5b]" aria-label="Loading Group 12 members" aria-busy="true">
+            <div className="mt-8 grid max-w-5xl grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3" aria-label="Loading Group 12 members" aria-busy="true">
               {Array.from({ length: 8 }).map((_, index) => (
-                <div key={index} className="flex items-center gap-4 py-5">
+                <div key={index} className="flex items-center gap-4 rounded-2xl border border-[#dce6f2] bg-white p-4 dark:border-[#25415f] dark:bg-[#0d2038]">
                   <SkeletonBlock className="h-14 w-14 shrink-0 rounded-full" />
                   <div className="min-w-0 flex-1">
                     <SkeletonBlock className="h-4 w-3/5 max-w-64" />
@@ -152,10 +173,10 @@ export default function HomePage() {
               ))}
             </div>
           ) : members.length > 0 ? (
-            <div className="mt-8 max-w-4xl divide-y divide-[#dce6f2] dark:divide-[#203b5b]" aria-label="Group 12 project members">
+            <div className="mt-8 grid max-w-5xl grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3" aria-label="Group 12 project members">
               {members.map((member) => (
-                <div key={member.id} className="flex min-w-0 items-center gap-4 py-5">
-                  <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-[#dcecff] text-base font-extrabold text-[#245f9e] dark:bg-[#173d68] dark:text-[#b8d9ff]">{initials(member.name)}</div>
+                <div key={member.id} className="flex min-w-0 items-center gap-4 rounded-2xl border border-[#dce6f2] bg-white p-4 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md dark:border-[#25415f] dark:bg-[#0d2038] dark:shadow-black/20 sm:p-5">
+                  <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-[#dcecff] text-base font-extrabold text-[#245f9e] dark:bg-[#173d68] dark:text-[#b8d9ff]">{initials(member.name)}</div>
                   <div className="min-w-0">
                     <p className="break-words text-sm font-extrabold uppercase leading-6 text-[#17304f] dark:text-[#f0f6ff]">{member.name}</p>
                     <p className="mt-1 font-mono text-sm tracking-wide text-[#71849d] dark:text-[#9db3ce]">{member.matricNumber}</p>
