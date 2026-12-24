@@ -152,7 +152,7 @@ export default function HomePage() {
               ))}
             </div>
           ) : members.length > 0 ? (
-            <div className="mt-8 max-w-4xl divide-y divide-[#dce6f2] dark:divide-[#203b5b]">
+            <div className="mt-8 max-w-4xl divide-y divide-[#dce6f2] dark:divide-[#203b5b]" aria-label="Group 12 project members">
               {members.map((member) => (
                 <div key={member.id} className="flex min-w-0 items-center gap-4 py-5">
                   <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-[#dcecff] text-base font-extrabold text-[#245f9e] dark:bg-[#173d68] dark:text-[#b8d9ff]">{initials(member.name)}</div>
