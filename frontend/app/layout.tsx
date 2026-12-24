@@ -14,7 +14,7 @@ export const metadata: Metadata = {
     type: 'website',
     url: siteUrl,
     siteName: 'Scenario 12 Equipment Booking',
-    title: 'Laboratory Experience',
+    title: 'Scenario 12 Equipment Booking',
     description:
       'A digital platform for laboratory management, equipment records and laboratory workflows.',
     images: [
@@ -28,7 +28,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Laboratory Experience',
+    title: 'Scenario 12 Equipment Booking',
     description:
       'A digital platform for laboratory management, equipment records and laboratory workflows.',
     images: ['/opengraph-image'],
