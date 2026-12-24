@@ -146,7 +146,7 @@ export default function HomePage() {
                   <SkeletonBlock className="h-14 w-14 shrink-0 rounded-full" />
                   <div className="min-w-0 flex-1">
                     <SkeletonBlock className="h-4 w-3/5 max-w-64" />
-                    <SkeletonBlock className="mt-3 h-3 w-36 max-w-2/5" />
+                    <SkeletonBlock className="mt-3 h-3 w-36 max-w-[40%]" />
                   </div>
                 </div>
               ))}
