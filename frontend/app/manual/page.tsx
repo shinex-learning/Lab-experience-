@@ -56,9 +56,9 @@ export default function ApplicationManualPage() {
             <li>Choose the required booking date, start time and end time. Review any occupied time slots displayed for that date.</li>
             <li>Enter the purpose of the booking and submit the booking request.</li>
             <li>Open the bookings area to follow the request and view its current status or any decision recorded against it.</li>
-            <li>When a request is approved, follow the laboratory's arrangements for collecting and using the equipment. Return it as instructed.</li>
+            <li>When a request is approved, follow the laboratory&apos;s arrangements for collecting and using the equipment. Return it as instructed.</li>
           </ol>
-          <p>Students and lecturers use the same equipment-request process. A request is not a confirmation that the equipment has been issued; it must first pass through the application's review process.</p>
+          <p>Students and lecturers use the same equipment-request process. A request is not a confirmation that the equipment has been issued; it must first pass through the application&apos;s review process.</p>
         </section>
 
         <section className="manual-section mt-7">
@@ -67,7 +67,7 @@ export default function ApplicationManualPage() {
           <ul>
             <li><strong>Approval or rejection:</strong> a request is reviewed and a decision is recorded.</li>
             <li><strong>Issuing:</strong> approved equipment can be recorded as issued to the requester.</li>
-            <li><strong>Return:</strong> the return is recorded and the equipment's condition can be checked.</li>
+            <li><strong>Return:</strong> the return is recorded and the equipment&apos;s condition can be checked.</li>
             <li><strong>Booking history:</strong> users can review their booking records and their current status.</li>
           </ul>
         </section>
