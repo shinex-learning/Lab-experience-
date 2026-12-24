@@ -26,7 +26,7 @@ export default function ApplicationManualPage() {
     <div className="min-h-screen bg-slate-50 dark:bg-[#09090b]">
       <Navbar />
       <div className="application-manual-screen-only mx-auto flex max-w-4xl items-center justify-between gap-3 px-4 py-5 sm:px-6">
-        <Link href="/" className="inline-flex items-center gap-2 text-sm font-semibold text-slate-600 hover:text-blue-700 dark:text-zinc-300 dark:hover:text-blue-300"><ArrowLeft className="h-4 w-4" /> Back to Home</Link>
+        <Link href="/" className="inline-flex items-center gap-2 text-sm font-semibold text-slate-600 hover:text-blue-700 dark:text-zinc-300 dark:hover:text-blue-300"><ArrowLeft className="h-4 w-4" /> Back</Link>
         <button onClick={downloadPdf} className="inline-flex items-center gap-2 rounded-lg bg-blue-700 px-5 py-3 text-sm font-bold text-white hover:bg-blue-800 dark:bg-blue-600 dark:hover:bg-blue-500"><Download className="h-4 w-4" /> Download PDF</button>
       </div>
 
@@ -85,7 +85,20 @@ export default function ApplicationManualPage() {
         </section>
 
         <section className="manual-section mt-7">
-          <h2>6. Project Team</h2>
+          <h2>6. Application Features</h2>
+          <ul>
+            <li><strong>Equipment catalogue:</strong> view laboratory equipment, including its category, location, condition and availability.</li>
+            <li><strong>Equipment booking:</strong> students and lecturers can select equipment, choose a date and time, state the purpose and submit a booking request.</li>
+            <li><strong>Booking review:</strong> authorised laboratory personnel can review requests and record approval or rejection.</li>
+            <li><strong>Equipment issue and return:</strong> issue and return activities can be recorded to maintain an equipment usage history.</li>
+            <li><strong>Laboratory management:</strong> laboratory and equipment records can be maintained so resources are properly organised.</li>
+            <li><strong>Fault reporting:</strong> equipment problems can be reported and followed up for maintenance.</li>
+            <li><strong>Reports and monitoring:</strong> booking, equipment and fault records support laboratory monitoring and planning.</li>
+          </ul>
+        </section>
+
+        <section className="manual-section mt-7">
+          <h2>7. Project Team</h2>
           <p>The project team members and their matriculation numbers are listed below. This list is maintained in the application and updates when a member is added or edited.</p>
           {loadingMembers ? <p>Loading project members…</p> : membersUnavailable ? <p>The project member list could not be loaded. Please reopen the manual while connected to the application.</p> : members.length ? (
             <table className="manual-members">
