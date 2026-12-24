@@ -4,6 +4,7 @@ import { FormEvent, useCallback, useEffect, useState } from 'react';
 import Navbar from '@/components/Navbar';
 import { useAuth } from '@/lib/auth';
 import { faultApi, equipmentApi } from '@/lib/api';
+import { PageLoadingSkeleton } from '@/components/LoadingSkeleton';
 
 export default function FaultsPage() {
   const { isAuthenticated, isTech, loading: authLoading } = useAuth();
@@ -47,7 +48,7 @@ export default function FaultsPage() {
     catch (error: any) { setMessage(error.response?.data?.message || 'Could not update fault status.'); }
   };
 
-  if (authLoading || loading) return <div className="min-h-screen bg-slate-50"><Navbar /><p className="py-24 text-center">Loading fault reports…</p></div>;
+  if (authLoading || loading) return <div className="min-h-screen bg-[var(--app-bg)]"><Navbar /><PageLoadingSkeleton variant="rows" /></div>;
   if (!isAuthenticated) return <div className="min-h-screen bg-slate-50"><Navbar /><p className="py-24 text-center">Sign in to report a fault.</p></div>;
 
   return <div className="min-h-screen bg-slate-50"><Navbar /><main className="mx-auto max-w-5xl px-4 py-8">

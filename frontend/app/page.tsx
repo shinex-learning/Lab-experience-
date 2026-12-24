@@ -130,33 +130,40 @@ export default function HomePage() {
 
 
 
-        <section className="mx-auto max-w-7xl px-5 pb-16 pt-8 sm:px-8 lg:px-10">
-          <div className="rounded-[2rem] border border-[#1e3b5e] bg-[#0b1d34] px-5 py-10 shadow-xl shadow-[#183a61]/10 sm:px-8 sm:py-12 dark:border-[#1e3b5e] dark:bg-[#08182c]">
-            <div className="mx-auto max-w-3xl text-center">
-              <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-[#173b63] text-[#9bcaff]"><Users className="h-6 w-6" /></div>
-              <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-[#8fc2ff]">SCENARIO 12</p>
-              <h2 className="mt-2 text-3xl font-extrabold text-white">Meet Group 12</h2>
-              <p className="mt-3 text-sm leading-6 text-[#a8bdd6]">The students who worked together on the Laboratory Experience project.</p>
+        <section className="mx-auto max-w-7xl px-5 pb-16 pt-12 sm:px-8 lg:px-10" aria-labelledby="group-team-heading">
+          <div className="max-w-4xl">
+            <div className="flex items-center gap-3">
+              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#e4efff] text-[#276fc2] dark:bg-[#173d68] dark:text-[#91c4ff]"><Users className="h-5 w-5" /></div>
+              <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#286fbe] dark:text-[#8fc2ff]">SCENARIO 12</p>
             </div>
-            {membersLoading ? (
-              <div className="mx-auto mt-9 grid max-w-5xl gap-4 sm:grid-cols-2">
-                {Array.from({ length: 8 }).map((_, index) => <div key={index} className="flex items-center gap-4 rounded-2xl border border-[#294665] bg-[#102641] p-5"><SkeletonBlock className="h-14 w-14 rounded-full" /><div className="flex-1"><SkeletonBlock className="h-4 w-4/5" /><SkeletonBlock className="mt-3 h-3 w-2/5" /></div></div>)}
-              </div>
-            ) : members.length > 0 ? (
-              <div className="mx-auto mt-9 grid max-w-5xl gap-4 sm:grid-cols-2">
-                {members.map((member, index) => (
-                  <div key={member.id} className="flex min-w-0 items-center gap-4 rounded-2xl border border-[#294665] bg-[#102641] p-5 transition hover:border-[#4d83bb] hover:bg-[#13304f]">
-                    <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#31c5d5] to-[#4a8df1] text-base font-extrabold text-white shadow-lg shadow-black/20">{initials(member.name)}</div>
-                    <div className="min-w-0">
-                      <p className="break-words text-sm font-extrabold uppercase leading-6 text-[#f0f6ff]">{member.name}</p>
-                      <p className="mt-1 font-mono text-sm tracking-wide text-[#9db3ce]">{member.matricNumber}</p>
-                    </div>
-                    <span className="ml-auto hidden shrink-0 text-[10px] font-extrabold tracking-wider text-[#7294b8] sm:block">{String(index + 1).padStart(2, '0')}</span>
-                  </div>
-                ))}
-              </div>
-            ) : <p className="mt-8 text-center text-sm text-[#a8bdd6]">Group member details are currently unavailable.</p>}
+            <h2 id="group-team-heading" className="mt-3 text-3xl font-extrabold tracking-tight text-[#10243e] dark:text-white">Meet Group 12</h2>
+            <p className="mt-3 max-w-2xl text-base leading-7 text-[#536984] dark:text-[#b2c3d9]">The students who worked together on the Laboratory Experience project.</p>
           </div>
+          {membersLoading ? (
+            <div className="mt-8 max-w-4xl divide-y divide-[#dce6f2] dark:divide-[#203b5b]" aria-label="Loading Group 12 members" aria-busy="true">
+              {Array.from({ length: 8 }).map((_, index) => (
+                <div key={index} className="flex items-center gap-4 py-5">
+                  <SkeletonBlock className="h-14 w-14 shrink-0 rounded-full" />
+                  <div className="min-w-0 flex-1">
+                    <SkeletonBlock className="h-4 w-3/5 max-w-64" />
+                    <SkeletonBlock className="mt-3 h-3 w-36 max-w-[40%]" />
+                  </div>
+                </div>
+              ))}
+            </div>
+          ) : members.length > 0 ? (
+            <div className="mt-8 max-w-4xl divide-y divide-[#dce6f2] dark:divide-[#203b5b]">
+              {members.map((member) => (
+                <div key={member.id} className="flex min-w-0 items-center gap-4 py-5">
+                  <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-[#dcecff] text-base font-extrabold text-[#245f9e] dark:bg-[#173d68] dark:text-[#b8d9ff]">{initials(member.name)}</div>
+                  <div className="min-w-0">
+                    <p className="break-words text-sm font-extrabold uppercase leading-6 text-[#17304f] dark:text-[#f0f6ff]">{member.name}</p>
+                    <p className="mt-1 font-mono text-sm tracking-wide text-[#71849d] dark:text-[#9db3ce]">{member.matricNumber}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          ) : <p className="mt-8 text-sm text-[#71849d] dark:text-[#9db3ce]">Group member details are currently unavailable.</p>}
         </section>
       </main>
       <footer className="border-t border-[#dbe6f5] bg-white py-7 text-center text-sm text-[#6b8099] dark:border-[#193250] dark:bg-[#061326] dark:text-[#8198b5]">
