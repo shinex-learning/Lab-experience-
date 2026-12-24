@@ -32,7 +32,7 @@ export default function ApplicationManualPage() {
 
       <main className="application-manual-print mx-auto max-w-4xl px-6 pb-16 pt-4 text-slate-900 dark:text-zinc-100 sm:px-10">
         <header className="border-b-4 border-blue-700 pb-7 dark:border-blue-500">
-          <div className="flex items-center gap-3 text-blue-700 dark:text-blue-300"><FileText className="h-7 w-7" /><span className="text-sm font-extrabold uppercase tracking-[0.18em]">Group 12 · SEN 311</span></div>
+          <div className="flex items-center gap-3 text-blue-700 dark:text-blue-300"><FileText className="h-7 w-7" /><span className="text-sm font-extrabold uppercase tracking-[0.18em]">Group 12 · Scenario 12</span></div>
           <h1 className="mt-5 text-3xl font-extrabold leading-tight sm:text-4xl">LABORATORY EXPERIENCE</h1>
           <p className="mt-2 text-lg font-semibold text-slate-600 dark:text-zinc-300">Application User Manual</p>
           <div className="mt-6 grid gap-3 rounded-xl bg-slate-100 p-5 text-sm dark:bg-zinc-900 sm:grid-cols-2">
@@ -86,7 +86,7 @@ export default function ApplicationManualPage() {
 
         <section className="manual-section mt-7">
           <h2>6. Project Team</h2>
-          <p>The following contributors are loaded from the Group 12 member list maintained by the application.</p>
+          <p>The project team members and their matriculation numbers are listed below. This list is maintained in the application and updates when a member is added or edited.</p>
           {loadingMembers ? <p>Loading project members…</p> : membersUnavailable ? <p>The project member list could not be loaded. Please reopen the manual while connected to the application.</p> : members.length ? (
             <table className="manual-members">
               <thead><tr><th>S/N</th><th>Student Name</th><th>Matric Number</th></tr></thead>
@@ -96,7 +96,7 @@ export default function ApplicationManualPage() {
         </section>
 
         <footer className="manual-footer mt-10 border-t border-slate-300 pt-4 text-xs text-slate-500 dark:border-zinc-700 dark:text-zinc-400">
-          SEN 311 · OBJECT ORIENTED ANALYSIS AND DESIGN · Scenario 12 · Group 12
+          Scenario 12 Equipment Booking · SEN 311 · OBJECT ORIENTED ANALYSIS AND DESIGN · DR OMILABU
         </footer>
       </main>
     </div>
