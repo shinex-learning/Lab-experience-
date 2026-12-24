@@ -56,7 +56,8 @@ export async function addGroupMember(req: Request, res: Response) {
   if ('error' in fields) return res.status(400).json({ success: false, message: fields.error });
   const duplicate = await prisma.groupMember.findFirst({ where: { matricNumber: fields.matricNumber } });
   if (duplicate) return res.status(409).json({ success: false, message: 'That matriculation number has already been added.' });
-  const member = await prisma.groupMember.create({ data: fields });
+  const lastMember = await prisma.groupMember.findFirst({ orderBy: [{ sortOrder: 'desc' }, { createdAt: 'desc' }] });
+  const member = await prisma.groupMember.create({ data: { ...fields, sortOrder: (lastMember?.sortOrder ?? -1) + 1 } });
   res.status(201).json({ success: true, data: member });
 }
 
