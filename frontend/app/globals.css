@@ -231,6 +231,41 @@ html.dark .manual-members td { color: #dce8f6 !important; border-color: #45627f 
     -webkit-print-color-adjust: exact !important;
   }
   .application-manual-print .manual-members td { color: #172b43 !important; border: 1px solid #9fb7d2 !important; }
+
+/* High-contrast project-team table headings in both screen themes and exported PDF. */
+.application-manual-print table.manual-members thead th,
+html:not(.dark) .application-manual-print table.manual-members thead th {
+  color: #102b4c !important;
+  background-color: #dbeafe !important;
+  font-weight: 900 !important;
+  font-size: .9rem !important;
+  opacity: 1 !important;
+  text-shadow: none !important;
+}
+html.dark .application-manual-print table.manual-members thead th {
+  color: #ffffff !important;
+  background-color: #173f66 !important;
+  border-color: #6b8eae !important;
+  font-weight: 900 !important;
+  font-size: .9rem !important;
+  opacity: 1 !important;
+  text-shadow: none !important;
+}
+.application-manual-print table.manual-members tbody td {
+  color: #172b43 !important;
+  background-color: #ffffff !important;
+  font-weight: 600 !important;
+  opacity: 1 !important;
+}
+@media print {
+  .application-manual-print table.manual-members thead th {
+    color: #102b4c !important;
+    background-color: #dbeafe !important;
+    font-weight: 900 !important;
+    print-color-adjust: exact !important;
+    -webkit-print-color-adjust: exact !important;
+  }
+}
   .application-manual-print .manual-members tr { break-inside: avoid; page-break-inside: avoid; }
   .application-manual-print .manual-footer { color: #64748b !important; border-top: 1px solid #cbd5e1 !important; }
   .equipment-guide-print, .equipment-guide-print * { visibility: visible !important; }
