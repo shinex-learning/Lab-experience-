@@ -12,7 +12,6 @@ export default function Navbar() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [darkMode, setDarkMode] = useState(false);
-  const isHome = pathname === '/';
 
   useEffect(() => {
     const savedTheme = window.localStorage.getItem('scenario12-theme');
