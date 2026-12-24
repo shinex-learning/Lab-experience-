@@ -2,14 +2,15 @@
 
 import Link from 'next/link';
 import { useAuth } from '@/lib/auth';
-import { usePathname } from 'next/navigation';
-import { FlaskConical, LogOut, Menu, Moon, Sun, X } from 'lucide-react';
+import { usePathname, useRouter } from 'next/navigation';
+import { ArrowLeft, FlaskConical, LogOut, Menu, Moon, Sun, X } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import clsx from 'clsx';
 
 export default function Navbar() {
   const { user, logout, isAuthenticated, isTech, loading } = useAuth();
   const pathname = usePathname();
+  const router = useRouter();
   const [open, setOpen] = useState(false);
   const [darkMode, setDarkMode] = useState(false);
 
@@ -19,6 +20,21 @@ export default function Navbar() {
     setDarkMode(shouldUseDark);
     document.documentElement.classList.toggle('dark', shouldUseDark);
   }, []);
+
+  const goBack = () => {
+    const previousPage = document.referrer;
+    if (previousPage) {
+      try {
+        if (new URL(previousPage).origin === window.location.origin) {
+          router.back();
+          return;
+        }
+      } catch {
+        // Use the safe in-app fallback when the referrer cannot be parsed.
+      }
+    }
+    router.push(isAuthenticated ? '/dashboard' : '/');
+  };
 
   const toggleTheme = () => {
     const nextTheme = !darkMode;
@@ -49,7 +65,13 @@ export default function Navbar() {
     <nav className="sticky top-0 z-50 border-b border-[#d8e5f5] bg-white/95 backdrop-blur-xl supports-[backdrop-filter]:bg-white/85 dark:border-[#1b3553] dark:bg-[#071426]/95">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex h-[76px] items-center justify-between">
-          <Link href="/" className="flex min-w-0 items-center gap-3 text-[#16395f] dark:text-white">
+          <div className="flex min-w-0 items-center gap-2 sm:gap-3">
+            {pathname !== '/' && (
+              <button type="button" onClick={goBack} aria-label="Go back" title="Back" className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#d8e5f5] bg-white text-[#315a83] transition hover:bg-[#edf5ff] dark:border-[#294866] dark:bg-[#10233a] dark:text-[#c7e0ff] dark:hover:bg-[#173654]">
+                <ArrowLeft className="h-5 w-5" />
+              </button>
+            )}
+            <Link href="/" className="flex min-w-0 items-center gap-3 text-[#16395f] dark:text-white">
             <span className="relative flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-[#c7dcf5] bg-[#eaf3ff] text-[#286fbe] dark:border-[#294d73] dark:bg-[#102b49] dark:text-[#9bcaff]">
               <FlaskConical className="h-6 w-6" />
               <span className="absolute -bottom-1 -right-1 h-3 w-3 rounded-full border-2 border-white bg-[#e8b84b] dark:border-[#071426]" />
@@ -58,7 +80,8 @@ export default function Navbar() {
               <span className="block text-lg font-extrabold leading-tight sm:text-xl">Scenario 12</span>
               <span className="block max-w-[175px] text-[11px] font-semibold leading-tight text-[#647b98] dark:text-[#9bb1cb] sm:max-w-none">Equipment Booking</span>
             </span>
-          </Link>
+            </Link>
+          </div>
           <div className="hidden items-center gap-1 md:flex">
             {links.map((l) => (
               <Link key={l.href} href={l.href} className={clsx('rounded-lg px-3 py-2 text-sm font-medium transition-colors', pathname.startsWith(l.href) ? 'bg-[#eaf3ff] text-[#245f9e] dark:bg-[#15395f] dark:text-[#b4d7ff]' : 'text-[#5e7189] hover:bg-[#f1f6fc] dark:text-[#c0cee0] dark:hover:bg-[#112b47]')}>
