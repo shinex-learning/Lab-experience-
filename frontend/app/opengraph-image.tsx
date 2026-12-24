@@ -1,7 +1,7 @@
 import { ImageResponse } from 'next/og';
 
 export const runtime = 'edge';
-export const alt = 'Laboratory Experience – SEN 311 Scenario 12';
+export const alt = 'Scenario 12 Equipment Booking';
 export const size = { width: 1200, height: 630 };
 export const contentType = 'image/png';
 
@@ -52,7 +52,7 @@ export default function OpenGraphImage() {
             LE
           </div>
           <div style={{ fontSize: '24px', fontWeight: 700, letterSpacing: '2px' }}>
-            SEN 311  /  SCENARIO 12
+            SCENARIO 12  /  EQUIPMENT BOOKING
           </div>
         </div>
         <div style={{ display: 'flex', flexDirection: 'column', gap: '20px', maxWidth: '920px' }}>
@@ -68,7 +68,7 @@ export default function OpenGraphImage() {
             Students  •  Lecturers  •  Technologists
           </div>
           <div style={{ fontSize: '20px', color: '#ffffff', fontWeight: 700 }}>
-            GROUP 12
+            SCENARIO 12
           </div>
         </div>
       </div>
