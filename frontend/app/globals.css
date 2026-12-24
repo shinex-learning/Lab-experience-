@@ -177,6 +177,8 @@ html.dark .divide-y > :not([hidden]) ~ :not([hidden]) { border-color: var(--app-
 .manual-members th, .manual-members td { border: 1px solid #cbd5e1; padding: .55rem .65rem; text-align: left; }
 .manual-members th { background: #eff6ff; color: #17365d; font-weight: 800; }
 .manual-members td { color: #172b43; }
+html.dark .manual-members th { background: #173452 !important; color: #f1f7ff !important; border-color: #45627f !important; }
+html.dark .manual-members td { color: #dce8f6 !important; border-color: #45627f !important; }
 
 @media print {
   @page { size: A4; margin: 16mm 15mm; }
