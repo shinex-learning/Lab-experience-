@@ -12,6 +12,7 @@ export default function Navbar() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [darkMode, setDarkMode] = useState(false);
+  const isHome = pathname === '/';
 
   useEffect(() => {
     const savedTheme = window.localStorage.getItem('scenario12-theme');
@@ -46,56 +47,59 @@ export default function Navbar() {
     : [];
 
   return (
-    <nav className="sticky top-0 z-50 border-b border-slate-200 bg-white/95 backdrop-blur supports-[backdrop-filter]:bg-white/85 dark:border-zinc-800 dark:bg-zinc-950/95">
+    <nav className="sticky top-0 z-50 border-b border-[#d8e5f5] bg-white/95 backdrop-blur-xl supports-[backdrop-filter]:bg-white/85 dark:border-[#1b3553] dark:bg-[#071426]/95">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="flex h-16 items-center justify-between">
-          <Link href="/" className="flex items-center gap-2 font-semibold text-primary-700 dark:text-blue-400">
-            <FlaskConical className="h-6 w-6" />
-            <span>Scenario 12</span>
+        <div className="flex h-[76px] items-center justify-between">
+          <Link href="/" className="flex min-w-0 items-center gap-3 text-[#16395f] dark:text-white">
+            <span className="relative flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-[#c7dcf5] bg-[#eaf3ff] text-[#286fbe] dark:border-[#294d73] dark:bg-[#102b49] dark:text-[#9bcaff]">
+              <FlaskConical className="h-6 w-6" />
+              <span className="absolute -bottom-1 -right-1 h-3 w-3 rounded-full border-2 border-white bg-[#e8b84b] dark:border-[#071426]" />
+            </span>
+            <span className="min-w-0">
+              <span className="block text-lg font-extrabold leading-tight sm:text-xl">Group 12</span>
+              <span className="block max-w-[175px] text-[11px] font-semibold leading-tight text-[#647b98] dark:text-[#9bb1cb] sm:max-w-none">SEN 311 · Equipment Booking</span>
+            </span>
           </Link>
           <div className="hidden items-center gap-1 md:flex">
             {links.map((l) => (
-              <Link key={l.href} href={l.href} className={clsx('rounded-lg px-3 py-2 text-sm font-medium transition-colors', pathname.startsWith(l.href) ? 'bg-primary-50 text-primary-700 dark:bg-blue-950 dark:text-blue-300' : 'text-slate-600 hover:bg-slate-50 dark:text-zinc-300 dark:hover:bg-zinc-800')}>
+              <Link key={l.href} href={l.href} className={clsx('rounded-lg px-3 py-2 text-sm font-medium transition-colors', pathname.startsWith(l.href) ? 'bg-[#eaf3ff] text-[#245f9e] dark:bg-[#15395f] dark:text-[#b4d7ff]' : 'text-[#5e7189] hover:bg-[#f1f6fc] dark:text-[#c0cee0] dark:hover:bg-[#112b47]')}>
                 {l.label}
               </Link>
             ))}
           </div>
           <div className="hidden items-center gap-3 md:flex">
-            <button type="button" onClick={toggleTheme} className="rounded-lg border border-slate-200 p-2 text-slate-600 transition hover:bg-slate-100 dark:border-zinc-700 dark:text-zinc-200 dark:hover:bg-zinc-800" aria-label={darkMode ? 'Switch to light mode' : 'Switch to dark mode'} title={darkMode ? 'Light mode' : 'Dark mode'}>
+            <button type="button" onClick={toggleTheme} className="rounded-lg border border-[#d8e5f5] p-2 text-[#526b89] transition hover:bg-[#eef5fd] dark:border-[#294866] dark:text-[#c2d5ec] dark:hover:bg-[#132f4e]" aria-label={darkMode ? 'Switch to light mode' : 'Switch to dark mode'} title={darkMode ? 'Light mode' : 'Dark mode'}>
               {darkMode ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}
             </button>
             {isAuthenticated ? (
               <>
-                <span className="text-sm text-slate-600 dark:text-zinc-300">{user?.fullName}{' '}<span className="text-xs text-slate-400">({user?.role})</span></span>
+                <span className="text-sm text-[#5e7189] dark:text-[#c0cee0]">{user?.fullName}{' '}<span className="text-xs text-[#8da0b8]">({user?.role})</span></span>
                 <button onClick={logout} className="btn-secondary py-1.5 text-sm"><LogOut className="h-4 w-4" />Logout</button>
               </>
             ) : (
-              <>
-                <Link href="/login" className="btn-secondary py-1.5 text-sm">Login</Link>
-                <Link href="/register" className="btn-primary py-1.5 text-sm">Register</Link>
-              </>
+              <Link href="/login" className="rounded-lg border border-[#c8d9ed] px-4 py-2 text-sm font-bold text-[#244d79] transition hover:bg-[#edf5ff] dark:border-[#315477] dark:text-[#c7e0ff] dark:hover:bg-[#122e4c]">Sign in</Link>
             )}
           </div>
           <div className="flex items-center gap-2 md:hidden">
-            <button type="button" onClick={toggleTheme} className="rounded-lg p-2 text-slate-600 hover:bg-slate-100 dark:text-zinc-200 dark:hover:bg-zinc-800" aria-label={darkMode ? 'Switch to light mode' : 'Switch to dark mode'}>
+            <button type="button" onClick={toggleTheme} className="rounded-lg p-2 text-[#526b89] hover:bg-[#eef5fd] dark:text-[#c2d5ec] dark:hover:bg-[#132f4e]" aria-label={darkMode ? 'Switch to light mode' : 'Switch to dark mode'}>
               {darkMode ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}
             </button>
-            <button className="rounded-lg p-2 text-slate-700 hover:bg-slate-100 dark:text-zinc-200 dark:hover:bg-zinc-800" onClick={() => setOpen(!open)} aria-label="Toggle navigation">
+            <button className="rounded-lg p-2 text-[#294866] hover:bg-[#eef5fd] dark:text-[#c2d5ec] dark:hover:bg-[#132f4e]" onClick={() => setOpen(!open)} aria-label="Toggle navigation">
               {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
             </button>
           </div>
         </div>
       </div>
       {open && (
-        <div className="space-y-1 border-t border-slate-200 bg-white px-4 py-3 dark:border-zinc-800 dark:bg-zinc-950 md:hidden">
+        <div className="space-y-1 border-t border-[#d8e5f5] bg-white px-4 py-3 dark:border-[#1b3553] dark:bg-[#071426] md:hidden">
           {links.map((l) => {
             const active = pathname === l.href || pathname.startsWith(`${l.href}/`);
-            return <Link key={l.href} href={l.href} onClick={() => setOpen(false)} aria-current={active ? 'page' : undefined} className={clsx('block rounded-lg border-l-4 px-3 py-3 text-sm font-semibold transition-colors', active ? 'border-primary-600 bg-primary-50 text-primary-800 dark:border-blue-400 dark:bg-blue-950/80 dark:text-blue-200' : 'border-transparent text-slate-700 hover:bg-slate-50 dark:text-zinc-200 dark:hover:bg-zinc-800')}>{l.label}</Link>;
+            return <Link key={l.href} href={l.href} onClick={() => setOpen(false)} aria-current={active ? 'page' : undefined} className={clsx('block rounded-lg border-l-4 px-3 py-3 text-sm font-semibold transition-colors', active ? 'border-[#3988ed] bg-[#eaf3ff] text-[#1f5e9f] dark:border-[#70b2ff] dark:bg-[#15395f] dark:text-[#c7e0ff]' : 'border-transparent text-[#405975] hover:bg-[#f1f6fc] dark:text-[#c0cee0] dark:hover:bg-[#112b47]')}>{l.label}</Link>;
           })}
           {isAuthenticated ? (
             <button onClick={logout} className="w-full px-3 py-2 text-left text-sm text-red-600">Logout</button>
           ) : (
-            <div className="flex gap-2 pt-2"><Link href="/login" className="btn-secondary flex-1 text-center">Login</Link><Link href="/register" className="btn-primary flex-1 text-center">Register</Link></div>
+            <Link href="/login" onClick={() => setOpen(false)} className="block rounded-lg px-3 py-3 text-sm font-semibold text-[#245f9e] dark:text-[#9bcaff]">Sign in</Link>
           )}
         </div>
       )}
