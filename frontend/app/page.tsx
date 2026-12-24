@@ -25,8 +25,8 @@ export default function HomePage() {
           <div className="max-w-3xl">
             <p className="text-primary-200 text-sm font-medium mb-3">SEN 311 · Scenario 12</p>
             <h1 className="text-4xl md:text-5xl font-bold tracking-tight mb-6">Laboratory Equipment Booking &amp; Management System</h1>
-            <p className="text-lg text-primary-100 mb-8 leading-relaxed">A complete platform for students and lecturers to request laboratory equipment, and for technologists to manage approvals, issuing, returns and fault reports.</p>
-            <div className="flex flex-wrap gap-3"><Link href="/register" className="btn bg-white text-primary-700 hover:bg-primary-50 font-semibold">Student Registration</Link><Link href="/staff/register" className="btn border border-white/70 text-white hover:bg-primary-600">Lecturer / Technologist</Link><Link href="/login" className="btn border border-primary-400 text-white hover:bg-primary-600">Sign In</Link></div>
+            <p className="text-lg text-primary-100 mb-8 leading-relaxed">A simple platform for students to request and book laboratory equipment.</p>
+            <div className="flex flex-wrap gap-3"><Link href="/register" className="btn bg-white text-primary-700 hover:bg-primary-50 font-semibold">Get Started</Link><Link href="/login" className="btn border border-primary-400 text-white hover:bg-primary-600">Sign In</Link></div>
           </div>
         </div>
       </section>
@@ -56,8 +56,8 @@ export default function HomePage() {
           {[
             { icon: FlaskConical, title: 'Equipment Catalogue', desc: 'Browse available laboratory equipment with location and condition details.' },
             { icon: Calendar, title: 'Smart Booking', desc: 'Request equipment for specific dates and time slots with conflict prevention.' },
-            { icon: Shield, title: 'Approval Workflow', desc: 'Technologists review, approve, issue and record returns with condition checks.' },
-            { icon: ClipboardList, title: 'Fault & Reports', desc: 'Report equipment faults and generate live operational reports.' },
+            { icon: Shield, title: 'Approval Workflow', desc: 'Requests are reviewed and managed before equipment is issued.' },
+            { icon: ClipboardList, title: 'Fault & Reports', desc: 'Report equipment faults and generate operational reports.' },
           ].map((f) => <div key={f.title} className="card p-6">
             <div className="w-10 h-10 rounded-lg bg-primary-50 flex items-center justify-center mb-4"><f.icon className="w-5 h-5 text-primary-600" /></div>
             <h3 className="font-semibold text-slate-900 mb-2">{f.title}</h3><p className="text-sm text-slate-600 leading-relaxed">{f.desc}</p>
