@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: 'Scenario 12 Equipment Booking',
   description:
-    'A laboratory management system for students, lecturers and laboratory technologists. Explore laboratory records, equipment and related workflows.',
+    'Scenario 12 Equipment Booking is a web-based system for viewing available laboratory equipment, requesting bookings, tracking returns and reporting equipment faults.',
   applicationName: 'Scenario 12 Equipment Booking',
   openGraph: {
     type: 'website',
