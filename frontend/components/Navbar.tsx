@@ -55,8 +55,8 @@ export default function Navbar() {
               <span className="absolute -bottom-1 -right-1 h-3 w-3 rounded-full border-2 border-white bg-[#e8b84b] dark:border-[#071426]" />
             </span>
             <span className="min-w-0">
-              <span className="block text-lg font-extrabold leading-tight sm:text-xl">Group 12</span>
-              <span className="block max-w-[175px] text-[11px] font-semibold leading-tight text-[#647b98] dark:text-[#9bb1cb] sm:max-w-none">SEN 311 · Equipment Booking</span>
+              <span className="block text-lg font-extrabold leading-tight sm:text-xl">Scenario 12</span>
+              <span className="block max-w-[175px] text-[11px] font-semibold leading-tight text-[#647b98] dark:text-[#9bb1cb] sm:max-w-none">Equipment Booking</span>
             </span>
           </Link>
           <div className="hidden items-center gap-1 md:flex">
