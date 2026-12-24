@@ -5,7 +5,7 @@ import { useEffect, useState } from 'react';
 import Navbar from '@/components/Navbar';
 import { useAuth } from '@/lib/auth';
 import api from '@/lib/api';
-import { FlaskConical, CalendarDays, ClipboardCheck, Wrench, FileDown, ArrowRight, Microscope, ShieldCheck, Clock3, PackageCheck, Users } from 'lucide-react';
+import { FlaskConical, CalendarDays, ClipboardCheck, FileDown, ArrowRight, Microscope, ShieldCheck, Clock3, PackageCheck, Users } from 'lucide-react';
 import { SkeletonBlock } from '@/components/LoadingSkeleton';
 
 type GroupMember = { id: string; name: string; matricNumber: string };
@@ -130,7 +130,6 @@ export default function HomePage() {
 
 
 
-      </main>
         <section className="mx-auto max-w-7xl px-5 pb-16 pt-8 sm:px-8 lg:px-10">
           <div className="rounded-[2rem] border border-[#1e3b5e] bg-[#0b1d34] px-5 py-10 shadow-xl shadow-[#183a61]/10 sm:px-8 sm:py-12 dark:border-[#1e3b5e] dark:bg-[#08182c]">
             <div className="mx-auto max-w-3xl text-center">
@@ -159,6 +158,7 @@ export default function HomePage() {
             ) : <p className="mt-8 text-center text-sm text-[#a8bdd6]">Group member details are currently unavailable.</p>}
           </div>
         </section>
+      </main>
       <footer className="border-t border-[#dbe6f5] bg-white py-7 text-center text-sm text-[#6b8099] dark:border-[#193250] dark:bg-[#061326] dark:text-[#8198b5]">
         Scenario 12 Equipment Booking · Laboratory Equipment Management
       </footer>
