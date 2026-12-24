@@ -151,7 +151,7 @@ export default function HomePage() {
           </div>
         </section>
 
-        <section className="mx-auto max-w-7xl px-5 pb-16 pt-12 sm:px-8 lg:px-10" aria-labelledby="group-team-heading">
+        <section className="mx-auto max-w-7xl px-5 pb-16 pt-12 sm:px-8 lg:px-10" aria-labelledby="group-team-heading" data-deployment-refresh="2026-12-24">
           <div className="max-w-4xl">
             <div className="flex items-center gap-3">
               <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#e4efff] text-[#276fc2] dark:bg-[#173d68] dark:text-[#91c4ff]"><Users className="h-5 w-5" /></div>
